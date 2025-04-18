@@ -52,5 +52,7 @@ export async function createSurgery(formData: FormData) {
     // --- 6) Persist & return a POJO ---
     await dbConnect()
     const doc = await Surgery.create(raw)
+
+    console.log("Created surgery", doc)
     return JSON.parse(JSON.stringify(doc))
 }
