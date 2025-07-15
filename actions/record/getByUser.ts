@@ -29,7 +29,7 @@ export async function getRecordsByCurrentUser( side: "resident" | "teacher" ) {
 async function getRecordsByResident(userId: object) {
     const resident = await Resident.findOne({ user: userId })
     // console.log("resident", resident)
-    const records = await Record.find({ resident: resident?._id })
+    const records = await Record.find({ resident: resident?._id, deleted: false })
         .populate({ 
             path: 'teacher',
             model: Teacher,
@@ -68,7 +68,8 @@ async function getRecordsByTeacher(userId: object) {
     const teacher = await Teacher.findOne({ user: userId })
     const records = await Record.find({
         teacher: teacher?._id,
-        steps: { $exists: true, $ne: [] }
+        steps: { $exists: true, $ne: [] },
+        deleted: false
     })
         .populate({
             path: 'resident',

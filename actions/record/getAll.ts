@@ -10,7 +10,7 @@ import { User } from '@/models/User'
 
 export async function getAllRecords() {
     await dbConnect()
-    const records = await Record.find({})
+    const records = await Record.find({deleted: false})
         .populate({ 
             path: 'teacher',
             model: Teacher,

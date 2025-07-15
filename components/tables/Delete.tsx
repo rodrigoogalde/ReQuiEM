@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button"
 import { Trash2Icon } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
+import * as React from "react";
 
 type DeleteProps = {
   itemId: string
@@ -32,7 +33,7 @@ export function Delete({
   title = "Eliminar elemento",
   description = "¿Estás seguro de que deseas eliminar este elemento? Esta acción no se puede deshacer."
 }: DeleteProps) {
-
+    const [open, setOpen] = React.useState(false);
     const { handleSubmit, register, reset, formState } = useForm<FormValues>({
         defaultValues: { itemId }
     })
@@ -41,6 +42,7 @@ export function Delete({
         try {
             await deleteAction(values.itemId)
             toast.success("Eliminado correctamente")
+            setOpen(false)
             reset()
         } catch (err) {
             toast.error("Error al eliminar")
@@ -49,7 +51,7 @@ export function Delete({
   }
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>
           <Button size="icon" variant="outline">
             <Trash2Icon />
