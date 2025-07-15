@@ -14,6 +14,7 @@ const URLS_TO_CACHE = [
   '/admin/teacher/',
   '/admin/teacher/edit/[id]/',
   '/admin/teacher/new/',
+  '/admin/records/',
   '/resident/complete-record/[id]/',
   '/resident/new-record/',
   '/resident/records/',

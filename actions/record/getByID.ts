@@ -16,6 +16,7 @@ export async function getRecordByID(recordId: string): Promise<IRecord | null> {
   // console.log("\n Getting record by ID:", recordId);
   const record = await Record
     .findById(recordId)
+    .where({ deleted: false })
     .populate({
       path: 'resident',
       model: Resident,
