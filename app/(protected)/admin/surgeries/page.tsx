@@ -18,7 +18,7 @@ import { Head } from "@/components/head/Head";
 import { Delete } from "@/components/tables/Delete";
   
 export default async function Page() {
-    const surgeries = await getSurgeries();
+    const surgeries = (await getSurgeries()).sort((a, b) => a.name.localeCompare(b.name));
     return (
         <>
         <Head title="Panel de cirugías" description="Aquí puedes ver, editar y crear nuevas cirugías"

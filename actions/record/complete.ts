@@ -4,7 +4,6 @@ import { Record } from "@/models/Record";
 import dbConnect from "@/lib/dbConnect";
 import { Teacher } from "@/models/Teacher";
 import { Resident } from "@/models/Resident";
-import { Surgery } from "@/models/Surgery";
 import { emailService } from "@/lib/email/email.service";
 import { User } from "@/models/User";
 
@@ -27,7 +26,7 @@ export async function completeRecord(formData: FormData) {
       residentDone: Boolean(formData.get(`steps.${i}.residentDone`) === "true"),
     }));
 
-  const raw = { residentJudgment, residentComment, steps };
+  const raw = { residentJudgment, residentComment, steps, status: "pending" };
   console.log(raw);
 
   const doc = await Record.findByIdAndUpdate(recordId, raw);

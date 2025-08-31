@@ -7,7 +7,7 @@ export interface IRecord extends Document {
     _id: mongoose.Types.ObjectId;
     patientId: string;      // RUT del paciente
     date: Date;
-    status: 'pending' | 'corrected' | 'reviewed' | 'canceled';
+    status: 'uncompleted' | 'pending' | 'corrected' | 'reviewed' | 'canceled';
     residentsYear: number;
     resident: IResident;
     teacher: ITeacher;
@@ -43,7 +43,7 @@ const RecordSchema = new Schema<IRecord>(
       patientId: { type: String, required: true, trim: true },
       date: { type: Date, required: true },
       surgery: { type: mongoose.Types.ObjectId, ref: "Surgery", required: true },
-      status: { type: String, enum: ['pending', 'corrected', 'reviewed', 'canceled'], default:'pending' },
+      status: { type: String, enum: ['uncompleted', 'pending', 'corrected', 'reviewed', 'canceled'], default:'uncompleted' },
       residentsYear: { type: Number, required: true },
       steps: [
         {

@@ -15,9 +15,12 @@ import { scoreList } from "@/app/(protected)/teacher/reviewForm";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, NotebookPen } from "lucide-react";
 import Link from "next/link";
+import { Delete } from "../tables/Delete";
+import { deleteRecord } from "@/actions/record/delete";
 
 
 const statusLabel = {
+  uncompleted: "Incompleto",
   pending: "Pendiente",
   corrected: "Corregido",
   reviewed: "Corregido",
@@ -36,13 +39,23 @@ export default function PastRecord({ record, side }: { record: IRecord; side: st
               components={
                 side === "resident"
                   ? [
-                      <Link href="/resident/records" key="1">
+                    <div key={"1"} className="w-full flex justify-center space-x-2">
+                      <Link href="/resident/records">
                         <Button className="w-full sm:min-w-30" variant="outline">
                           <ChevronLeft />
                           Volver
                         </Button>
-                      </Link>,
-                    ]
+                      </Link>
+                      {record.status === "pending" && (
+                        <Delete 
+                          itemId={record._id.toString()} 
+                          deleteAction={deleteRecord} 
+                          title="Eliminar registro"
+                          description="¿Estás seguro de que deseas eliminar este registro? Esta acción no se puede deshacer."
+                        />
+                      )}
+                    </div>
+                  ]
                   : [
                     <div key="1" className="w-full flex justify-center space-x-2">
                       <Link href="/teacher/records" className="w-full sm:w-30">
