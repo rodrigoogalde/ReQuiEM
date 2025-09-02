@@ -104,7 +104,7 @@ let testSurgery: ISurgery & mongoose.Document;
       expect(savedRecord.teacher.toString()).toBe(testTeacher._id.toString());
       expect(savedRecord.surgery.toString()).toBe(testSurgery._id.toString());
       expect(savedRecord.residentsYear).toBe(3);
-      expect(savedRecord.status).toBe("pending");
+      expect(savedRecord.status).toBe("uncompleted");
       expect(savedRecord.steps).toHaveLength(2);
       expect(savedRecord.osats).toHaveLength(1);
       expect(savedRecord.deleted).toBe(false);
@@ -127,7 +127,7 @@ let testSurgery: ISurgery & mongoose.Document;
 
       expect(savedRecord._id).toBeDefined();
       expect(savedRecord.patientId).toBe("22222222-2");
-      expect(savedRecord.status).toBe("pending");
+      expect(savedRecord.status).toBe("uncompleted");
       expect(savedRecord.residentJudgment).toBe(0);
       expect(savedRecord.teacherJudgment).toBe(0);
       expect(savedRecord.summaryScale).toBe("A");
@@ -667,7 +667,7 @@ let testSurgery: ISurgery & mongoose.Document;
         osats: []
       });
 
-      expect(record.status).toBe("pending");
+      expect(record.status).toBe("uncompleted");
       expect(record.residentJudgment).toBe(0);
       expect(record.teacherJudgment).toBe(0);
       expect(record.summaryScale).toBe("A");
