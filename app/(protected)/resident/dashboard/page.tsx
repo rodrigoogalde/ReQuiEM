@@ -17,7 +17,7 @@ export default async function DashboardPage() {
     return <p className="text-gray-500">Residente no encontrado.</p>;
   }
 
-  const records = await Record.find({ resident: resident._id })
+  const records = await Record.find({ resident: resident._id, deleted: false })
                                   .populate({ path: "surgery", model: Surgery, select: "name" })
                                   .lean<IRecord[]>();
 

@@ -48,7 +48,7 @@ export default async function TeacherDashboardPage({
     const residentId = (await searchParams)?.resident as string;
     const defaultResidentId = residentId || residents[0]?._id.toString();
 
-    const records = await Record.find({ resident: defaultResidentId })
+    const records = await Record.find({ resident: defaultResidentId, deleted: false })
                                 .populate({ path: "surgery", model: Surgery, select: "name" })
                                 .lean<IRecord[]>();
 

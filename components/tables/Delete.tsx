@@ -15,12 +15,14 @@ import { Trash2Icon } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import * as React from "react";
+import { useRouter } from "next/navigation";
 
 type DeleteProps = {
   itemId: string
   deleteAction: (id: string) => Promise<unknown>
   title?: string
   description?: string
+  redirectUrl?: string
 }
 
 type FormValues = {
@@ -31,12 +33,15 @@ export function Delete({
   itemId,
   deleteAction,
   title = "Eliminar elemento",
-  description = "¿Estás seguro de que deseas eliminar este elemento? Esta acción no se puede deshacer."
+  description = "¿Estás seguro de que deseas eliminar este elemento? Esta acción no se puede deshacer.",
+  redirectUrl = ""
 }: DeleteProps) {
     const [open, setOpen] = React.useState(false);
     const { handleSubmit, register, reset, formState } = useForm<FormValues>({
         defaultValues: { itemId }
     })
+    const router = useRouter()
+
 
     const onSubmit = async (values: FormValues) => {
         try {
@@ -44,6 +49,7 @@ export function Delete({
             toast.success("Eliminado correctamente")
             setOpen(false)
             reset()
+            router.push(redirectUrl)
         } catch (err) {
             toast.error("Error al eliminar")
             console.error(err)

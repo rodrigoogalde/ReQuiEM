@@ -52,6 +52,7 @@ export default function PastRecord({ record, side }: { record: IRecord; side: st
                           deleteAction={deleteRecord} 
                           title="Eliminar registro"
                           description="¿Estás seguro de que deseas eliminar este registro? Esta acción no se puede deshacer."
+                          redirectUrl="/resident/records"
                         />
                       )}
                     </div>
