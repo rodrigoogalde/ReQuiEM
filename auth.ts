@@ -1,13 +1,13 @@
 import NextAuth from "next-auth"
-import { MongoDBAdapter } from "@auth/mongodb-adapter";
-import clientPromise from "@/lib/db"
+import { PrismaAdapter } from '@auth/prisma-adapter'
+import prisma from '@/lib/prisma'
 import authConfig from "@/auth.config"
 import { emailService } from "@/lib/email/email.service"
 import { EmailTypesEnum } from "@/lib/email/types/email-types.enum"
 
 
 export const { signIn, signOut, auth, handlers } = NextAuth({
-  adapter: MongoDBAdapter(clientPromise),
+  adapter: PrismaAdapter(prisma),
   session: {
     strategy: "jwt",
   },
