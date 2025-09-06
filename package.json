@@ -7,6 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "prisma:generate": "npx prisma generate",
+    "prisma:migrate-dev": "npx prisma migrate dev",
+    "prisma:migrate-deploy": "npx prisma migrate deploy",
+    "prisma:studio": "npx prisma studio",
+    "prisma:seed": "npx prisma db seed",
     "test": "jest",
     "test:coverage": "jest --coverage --watchAll=false",
     "test:models": "jest --testPathPattern=__tests__/models/.* --verbose"
