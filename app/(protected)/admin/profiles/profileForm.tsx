@@ -1,6 +1,5 @@
 'use client'
 
-import { useState, useEffect } from 'react'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
@@ -18,81 +17,55 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Input } from '@/components/ui/input'
 import { toast } from 'sonner'
-import { Skeleton } from '@/components/ui/skeleton'
-import { createResident } from '@/actions/resident/create'
-import { updateResident } from '@/actions/resident/update'
-import { IArea } from '@/models/Area'
-import { getResidentByID } from '@/actions/resident/getByID'
+import { Area } from '@/generated/prisma'
+import { Profile } from '@/generated/prisma'
+import { PROFILE_TYPE_LABELS } from '@/types/profile'
 
 
 // Esquema Zod para validar email y lista de profesores
-const residentFormSchema = z.object({
+const profileFormSchema = z.object({
   name:  z.string().min(1, 'El nombre es requerido'),
-  email: z.string().email('Email inválido'),
+  type: z.string().min(1, 'El tipo es requerido'),
   area: z.string().min(1, 'El area es requerida'),
 })
 
-type ResidentFormValues = z.infer<typeof residentFormSchema>
-type Props = { id?: string, areas: IArea[] }
+type ProfileFormValues = z.infer<typeof profileFormSchema>
+type Props = { profile?: Profile, areas: Area[] }
 
-export function ResidentForm({ id, areas}: Props) {
+export function ProfileForm({ profile, areas }: Props) {
   const router = useRouter()
-  const [loading, setLoading] = useState(true)
-  const form = useForm<ResidentFormValues>({
-    resolver: zodResolver(residentFormSchema),
-    defaultValues: { name: '', email: '', area: '' },
+  const form = useForm<ProfileFormValues>({
+    resolver: zodResolver(profileFormSchema),
+    defaultValues: { 
+      name: profile?.name || '', 
+      type: profile?.type || '', 
+      area: profile?.areaId || '' 
+    },
   })
 
-  // Cargar datos iniciales: lista de profesores y, si hay ID, datos del residente
-  useEffect(() => {
-    const fetchData = async () => {
-      setLoading(true)
-      try {
-        if (id && id !== 'new') {
-          const resident = await getResidentByID(id)
-          form.reset({
-            name: resident?.user.name || '',
-            email: resident?.user.email || '',
-            area: resident?.area?.toString() || '',
-          })
-        }
-      } catch (error) {
-        console.error('Error al cargar datos:', error)
-        toast.error('Error al cargar datos')
-      } finally {
-        setLoading(false)
-      }
-    }
-    fetchData()
-  }, [id, form])
-
   // Enviar formulario
-  async function onSubmit(values: ResidentFormValues) {
+  async function onSubmit(values: ProfileFormValues) {
     try {
       const formData = new FormData()
       formData.append('name', values.name)
-      formData.append('email', values.email);
+      formData.append('type', values.type);
       formData.append('areaId', values.area);
 
-      if (id && id !== 'new') {
-        formData.append('_id', id)
-        await updateResident(formData)
-        toast.success('Residente actualizado correctamente')
+      if (profile) {
+        formData.append('id', profile.id)
+        // await updateProfile(formData)
+        toast.success('Perfil actualizado correctamente')
       } else {
-        await createResident(formData)
-        toast.success('Residente creado correctamente')
+        // await createProfile(formData)
+        toast.success('Perfil creado correctamente')
       }
 
       router.refresh()
-      router.push('/admin/resident')
+      router.push('/admin/profile')
     } catch (err) {
-      console.error('Error en formulario residente:', err)
+      console.error('Error en formulario perfil:', err)
       toast.error('Ocurrió un error al guardar')
     }
-  }
-
-  if (loading) {
-    return <Skeleton className="h-96 w-full max-w-lg" />
   }
 
   return (
@@ -103,28 +76,40 @@ export function ResidentForm({ id, areas}: Props) {
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Nombre del Residente</FormLabel>
+              <FormLabel>Nombre del Perfil</FormLabel>
               <FormControl>
-                <Input placeholder="Juan Pérez" {...field} />
+                <Input placeholder="Profesor de Urologia" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
-        {/* Email del residente */}
+        {/* Tipo de perfil */}
         <FormField
           control={form.control}
-          name="email"
+          name="type"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email Residente</FormLabel>
-              <FormControl>
-                <Input placeholder="email@dominio.com" type="email" {...field} />
-              </FormControl>
+              <FormLabel>Tipo de Perfil</FormLabel>
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Selecciona un tipo de perfil" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  {Object.entries(PROFILE_TYPE_LABELS).map(([value, label]) => (
+                    <SelectItem key={value} value={value}>
+                      {label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
               <FormMessage />
             </FormItem>
           )}
         />
+
 
         <FormField
             control={form.control}
@@ -144,8 +129,8 @@ export function ResidentForm({ id, areas}: Props) {
                                 areas.map((area) => (
                                     <SelectItem
                                         check={false}
-                                        key={area._id.toString()}
-                                        value={area._id.toString()}
+                                        key={area.id}
+                                        value={area.id}
                                     >
                                         {area.name}
                                     </SelectItem>
@@ -165,7 +150,7 @@ export function ResidentForm({ id, areas}: Props) {
 
         <div className="flex justify-end">
           <Button type="submit" isLoading={form.formState.isSubmitting}>
-            {id && id !== 'new' ? 'Actualizar Residente' : 'Crear Residente'}
+            {profile ? 'Actualizar Perfil' : 'Crear Perfil'}
           </Button>
         </div>
       </form>

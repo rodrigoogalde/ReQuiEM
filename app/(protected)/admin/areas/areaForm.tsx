@@ -15,10 +15,8 @@ import {
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { toast } from "sonner"
-import { IArea } from "@/models/Area"
-import { createArea } from "@/actions/area/create"
+import { Area } from "@/generated/prisma"
 import { useRouter } from "next/navigation"
-import { updateArea } from "@/actions/area/update"
 
 export const areaFormSchema = z.object({
   name: z.string().min(1, {
@@ -29,15 +27,15 @@ export const areaFormSchema = z.object({
 
 export type AreaFormValues = z.infer<typeof areaFormSchema>
 
-export function AreaForm({area}: {area?: IArea}) {
+export function AreaForm({area}: {area?: Area}) {
     const router = useRouter();
-  const form = useForm<AreaFormValues>({
-    resolver: zodResolver(areaFormSchema),
-    defaultValues: {
-      name: area ? area.name : "",
-      description: area ? area.description : "",
-    },
-  })
+    const form = useForm<AreaFormValues>({
+      resolver: zodResolver(areaFormSchema),
+      defaultValues: {
+        name: area ? area.name : "",
+        description: area ? area.description : "",
+      },
+    })
 
   const onSubmit = async (data: AreaFormValues) => {
     try {
@@ -46,13 +44,13 @@ export function AreaForm({area}: {area?: IArea}) {
         formData.append("name", data.name)
         formData.append("description", data.description)
         if (area) {
-            formData.append("areaId", area._id.toString())
-            await updateArea(formData)
+            formData.append("id", area.id)
+            // await updateArea(formData)
             // Update existing area
             toast.success("Área actualizada correctamente")
         } else {
             // Create new area
-            await createArea(formData)
+            //await createArea(formData)
             toast.success("Área creada correctamente")
         }
         router.push("/admin/areas");
