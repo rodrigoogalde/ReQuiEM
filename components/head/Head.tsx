@@ -10,7 +10,7 @@ export function Head({
   components: ReactNode[];
 }) {
   return (
-    <div className="flex flex-col sm:flex-row justify-between my-4 gap-4 w-full">
+    <div className="flex flex-col sm:flex-row justify-between gap-4 w-full">
       <div>
         <h3 className="leading-none font-semibold text-2xl py-2 ">
           {title}

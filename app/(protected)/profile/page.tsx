@@ -11,7 +11,7 @@ export default async function ProfilePage() {
   if (!user) {
     redirect("/");
   }
-  const role = await getRoleAndArea(user._id.toString())
+  const role = await getRoleAndArea(user.id)
   if (!user) return <div>No autorizado</div>;
   
   return (

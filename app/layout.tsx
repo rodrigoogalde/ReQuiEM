@@ -73,7 +73,7 @@ export default async function RootLayout({
         >
           <ErrorBoundary>
               <AppSidebar user={user}>
-                <div>
+                <div className="m-4">
                   {children}
                 </div>
                 <Toaster />

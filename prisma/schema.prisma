@@ -18,10 +18,10 @@ model User {
   image         String?
   accounts      Account[]
   sessions      Session[]
-  rut           String   @unique
+  rut           String?   @unique
   deletedAt     DateTime? @db.Date
-  createdAt     DateTime @db.Date
-  updatedAt     DateTime @db.Date
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @default(now())
   profiles      Profile[]
 }
 

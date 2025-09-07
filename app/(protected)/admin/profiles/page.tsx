@@ -24,7 +24,7 @@ export default async function Page() {
         title="Panel de Perfiles"
         description="Aquí puedes ver, editar y crear nuevos perfiles, un perfil es un conjunto de permisos que se asignan a un usuario."
         components={[
-          <Link href="/admin/profile/new" key="new-profile-link">
+          <Link href="/admin/profiles/new" key="new-profile-link">
             <Button>
               Crear nuevo perfil
             </Button>

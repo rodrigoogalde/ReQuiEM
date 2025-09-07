@@ -7,7 +7,7 @@ export default async function Page() {
   const session = await auth()
 
   return (
-    <div className="flex min-h-svh w-full items-center justify-center">
+    <div className="flex  w-full items-center justify-center">
       <div className="w-full">
         <Suspense fallback={<Loading />}>
           { session?.user ? <p>Ya estas logeado</p> : <LoginForm />}

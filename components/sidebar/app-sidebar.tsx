@@ -8,6 +8,7 @@ import {
   Send,
   Settings2,
   Paperclip,
+  ArrowLeft,
 } from "lucide-react"
 
 import { NavHead } from "./nav-head"
@@ -25,6 +26,8 @@ import {
 } from "@/components/ui/sidebar"
 import { NavFooter } from "./nav-footer"
 import { User } from "@/generated/prisma"
+import { useRouter } from "next/navigation";
+import { Button } from "../ui/button"
 
 // This is sample data.
 const data = {
@@ -95,23 +98,23 @@ const data = {
       items: [
         {
           title: "Usuarios",
-          url: "#",
+          url: "/admin/users",
         },
         {
           title: "Perfiles",
-          url: "#",
+          url: "/admin/profiles",
         },
         {
           title: "Áreas",
-          url: "#",
+          url: "/admin/areas",
         },
         {
           title: "Cirugias",
-          url: "#",
+          url: "/admin/surgeries",
         },
         {
           title: "Registros",
-          url: "#",
+          url: "/admin/records",
         },
       ],
     },
@@ -119,12 +122,12 @@ const data = {
   navFooter: [
     {
       title: "Ayuda",
-      url: "#",
+      url: "/contact",
       icon: LifeBuoy,
     },
     {
       title: "Ayudanos a mejorar!",
-      url: "#",
+      url: "/contact",
       icon: Send,
     },
   ],
@@ -135,6 +138,7 @@ export function AppSidebar({
     children,
     ...props
 }: React.ComponentProps<typeof Sidebar> & { user: User | null}) {
+    const router = useRouter();
     return (
         <SidebarProvider>
             <Sidebar collapsible="icon" {...props}>
@@ -154,6 +158,7 @@ export function AppSidebar({
                 <header className="flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
                     <div className="flex items-center gap-2 px-4">
                         <SidebarTrigger className="-ml-1" />
+                        <Button variant="link" onClick={() => router.back()}><ArrowLeft className="h-2 w-2" />Volver</Button>
                     </div>
                 </header>
                 {children}

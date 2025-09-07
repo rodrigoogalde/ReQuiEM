@@ -6,11 +6,11 @@ import prisma from "@/lib/prisma";
 export async function getCurrentUser() {
     const session = await auth()
 
-    if (!session?.user ) return null
+    if (!session?.user?.email ) return null
 
     // Fetch the user from the database
     const user = await prisma.user.findUnique({
-      where: { id: session.user.id },
+      where: { email: session.user.email},
     });
     if (!user) return null;
 

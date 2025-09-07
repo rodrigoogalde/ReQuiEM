@@ -14,7 +14,7 @@ export default async function EditUserPage(props: {params: Promise<{id: string}>
     }
     
     return (
-        <div className="flex flex-col gap-6 min-h-svh w-full justify-center max-w-lg mx-auto md:p-10">
+        <div className="flex flex-col gap-6 w-full max-w-lg mx-auto md:p-10">
         <h1 className="text-2xl font-bold">Editar usuario</h1>
         <UserForm user={user} profiles={JSON.parse(JSON.stringify(profiles))} />
         </div>

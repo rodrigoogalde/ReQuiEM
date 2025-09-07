@@ -23,7 +23,7 @@ export function LoginForm({
     "https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg";
 
   const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get("callbackUrl") || "/after-login";
+  const callbackUrl = searchParams.get("callbackUrl") || "/";
 
   const handleLoginWithGoogle = async () => {
     await loginWithGoogle({ redirectTo: callbackUrl });
@@ -36,7 +36,7 @@ export function LoginForm({
   return (
     <div
       className={cn(
-        "flex min-h-screen items-center justify-center  px-4",
+        "flex items-center justify-center  px-4",
         className
       )}
       {...props}

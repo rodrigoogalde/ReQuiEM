@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input"
 import { toast } from "sonner"
 import { Area } from "@/generated/prisma"
 import { useRouter } from "next/navigation"
+import { createArea } from "@/actions/area/create"
 
 export const areaFormSchema = z.object({
   name: z.string().min(1, {
@@ -50,7 +51,7 @@ export function AreaForm({area}: {area?: Area}) {
             toast.success("Área actualizada correctamente")
         } else {
             // Create new area
-            //await createArea(formData)
+            await createArea(formData)
             toast.success("Área creada correctamente")
         }
         router.push("/admin/areas");

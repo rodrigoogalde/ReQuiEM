@@ -61,7 +61,7 @@ export function ProfileForm({ profile, areas }: Props) {
       }
 
       router.refresh()
-      router.push('/admin/profile')
+      router.push('/admin/profiles')
     } catch (err) {
       console.error('Error en formulario perfil:', err)
       toast.error('Ocurrió un error al guardar')

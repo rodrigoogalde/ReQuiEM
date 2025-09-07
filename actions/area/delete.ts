@@ -1,13 +1,15 @@
 'use server'
 
-import { Area } from "@/models/Area"
-import dbConnect from "@/lib/dbConnect"
+
+import prisma from "@/lib/prisma"
 import { revalidatePath } from "next/cache"
 
 export async function deleteArea(areaId: string): Promise<void> {
-    await dbConnect()
 
-    await Area.findByIdAndUpdate(areaId, { deleted: true })
+    await prisma.area.update({
+        where: { id: areaId },
+        data: { deleted: true },
+    })
 
-    revalidatePath("/admin/surgeries")
+    revalidatePath("/admin/areas")
 }
