@@ -3,9 +3,10 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import ErrorBoundary from "@/components/error/ErrorBoundary";
-import { Navbar } from "@/components/navbar/navbar";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/ui/theme-provider"
+import { AppSidebar } from "@/components/sidebar/app-sidebar"
+import { getCurrentUser } from "@/actions/user/getUser";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -53,6 +54,9 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
+  const user = await getCurrentUser();
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -68,11 +72,12 @@ export default async function RootLayout({
           disableTransitionOnChange
         >
           <ErrorBoundary>
-            <Navbar />
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              {children}
-            </div>
-            <Toaster />
+              <AppSidebar user={user}>
+                <div>
+                  {children}
+                </div>
+                <Toaster />
+              </AppSidebar>
           </ErrorBoundary>
           <Script src="/service-worker.js" strategy="afterInteractive" />
       </ThemeProvider>
