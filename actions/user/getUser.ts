@@ -1,23 +1,26 @@
 'use server'
 
-import { User, IUser } from "@/models/User"
-import dbConnect from "@/lib/dbConnect"
 import { auth } from "@/auth"
+import prisma from "@/lib/prisma";
 
 export async function getCurrentUser() {
-    await dbConnect();
     const session = await auth()
 
-    if (!session?.user) return null
+    if (!session?.user ) return null
 
     // Fetch the user from the database
-  const user = await User.findOne({ email: session.user.email }).lean<IUser>().exec();
-  return user; // Return user object or null if not found
+    const user = await prisma.user.findUnique({
+      where: { id: session.user.id },
+    });
+    if (!user) return null;
+
+    return user; // Return user object or null if not found
 }
 
 
 export async function getUser(id: string) {
-  await dbConnect();
-  const user = await User.findById(id);
+  const user = await prisma.user.findUnique({
+    where: { id },
+  });
   return user;
 }
