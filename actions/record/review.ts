@@ -3,14 +3,12 @@
 import { Record } from "@/models/Record";
 import { Teacher } from "@/models/Teacher";
 import { Resident } from "@/models/Resident";
-import dbConnect from "@/lib/dbConnect";
 import { emailService } from "@/lib/email/email.service";
 import { User } from "@/models/User";
 import { Surgery } from "@/models/Surgery";
 import { getCurrentUser } from "../user/getUser";
 
 export async function reviewRecord(formData: FormData) {
-  await dbConnect();
   const recordId = formData.get("recordId");
   const feedback = formData.get("feedback");
   const teacherJudgment = formData.get("teacherJudgment");

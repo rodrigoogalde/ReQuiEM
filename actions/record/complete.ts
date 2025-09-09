@@ -1,17 +1,14 @@
 "use server";
 
-import { Record } from "@/models/Record";
-import dbConnect from "@/lib/dbConnect";
-import { Teacher } from "@/models/Teacher";
-import { Resident } from "@/models/Resident";
+
 import { emailService } from "@/lib/email/email.service";
-import { User } from "@/models/User";
+import prisma from "@/lib/prisma";
+import { RecordStatus } from "@/generated/prisma";
 
 export async function completeRecord(formData: FormData) {
-  await dbConnect();
   const recordId = formData.get("recordId");
-  const residentJudgment = formData.get("residentJudgment");
-  const residentComment = formData.get("residentComment");
+  const respondentJudgment = formData.get("respondentJudgment");
+  const respondentComment = formData.get("respondentComment");
 
   const stepsIdxs = new Set<number>();
   for (const key of formData.keys()) {
@@ -26,47 +23,36 @@ export async function completeRecord(formData: FormData) {
       residentDone: Boolean(formData.get(`steps.${i}.residentDone`) === "true"),
     }));
 
-  const raw = { residentJudgment, residentComment, steps, status: "pending" };
-  console.log(raw);
 
-  const doc = await Record.findByIdAndUpdate(recordId, raw);
+  const record = await prisma.record.update({
+    where: { id: String(recordId) },
+    data: {
+      respondentJudgment: Number(respondentJudgment),
+      respondentComment: String(respondentComment),
+      steps,
+      status: RecordStatus.PENDING,
+    },
+    include: { surgery: true, respondent: true, reviewer: true },
+  });
 
-  // Send email notification to teacher
+  // Send email notification to reviewer
   try {
-    const teacherDoc = await Teacher.findById(doc.teacher._id).populate({
-      path: "user",
-      model: User,
-    });
-    const residentDoc = await Resident.findById(doc.resident._id).populate({
-      path: "user",
-      model: User,
-    });
+    const reviewer = record.reviewer;
+    const respondent = record.respondent;
+    const surgery = record.surgery;
 
-    // Populate the surgery field to get the surgery name
-    await doc.populate({
-      path: "surgery",
-      select: "name",
-    });
-
-    if (!teacherDoc?.user || !residentDoc?.user) {
-      console.error(
-        "Could not find teacher or resident for email notification"
-      );
-      return JSON.parse(JSON.stringify(doc));
-    }
-    await emailService.sendRecordPendingReviewEmail(teacherDoc.user.email, {
+    await emailService.sendRecordPendingReviewEmail(reviewer.email, {
       user: {
-        id: teacherDoc.user._id.toString(),
-        name: teacherDoc.user.name || "Profesor",
-        email: teacherDoc.user.email,
-        image: teacherDoc.user.image,
+        id: reviewer.id,
+        name: reviewer.name || "Revisor",
+        email: reviewer.email,
       },
       record: {
-        id: doc._id.toString(),
-        title: doc.surgery.name,
-        studentName: residentDoc.user.name || "Residente",
-        studentEmail: residentDoc.user.email,
-        createdAt: doc.date.toISOString(),
+        id: record.id,
+        title: surgery.name,
+        studentName: respondent.name || "Residente",
+        studentEmail: respondent.email,
+        createdAt: record.date.toISOString(),
       },
     });
   } catch (error) {
@@ -74,5 +60,5 @@ export async function completeRecord(formData: FormData) {
     // Don't throw the error, as the record was updated successfully
   }
 
-  return JSON.parse(JSON.stringify(doc));
+  return JSON.parse(JSON.stringify(record));
 }

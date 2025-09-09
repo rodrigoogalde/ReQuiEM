@@ -2,8 +2,9 @@
 
 import { auth } from "@/auth"
 import prisma from "@/lib/prisma";
+import { UserWithProfiles } from "@/types/user";
 
-export async function getCurrentUser() {
+export async function getCurrentUser() : Promise<null | UserWithProfiles> {
     const session = await auth()
 
     if (!session?.user?.email ) return null
@@ -11,6 +12,7 @@ export async function getCurrentUser() {
     // Fetch the user from the database
     const user = await prisma.user.findUnique({
       where: { email: session.user.email},
+      include: { profiles: true },
     });
     if (!user) return null;
 

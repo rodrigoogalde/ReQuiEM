@@ -1,92 +1,49 @@
 'use server'
 
-import { Record, IRecord } from '@/models/Record'
-import { Resident } from '@/models/Resident'
-import { Teacher, ITeacher } from '@/models/Teacher'
-import { IUser } from '@/models/User'
-import { ISurgery, Surgery } from '@/models/Surgery'
-import dbConnect from '@/lib/dbConnect'
-import { getCurrentUser } from '../user/getUser'
-import { User } from '@/models/User'
+
+import { getCurrentUser } from '@/actions/user/getUser'
+import prisma from '@/lib/prisma'
+import type { RecordPopulated } from '@/types/record'
 
 /**
  * Obtiene los registros de un residente por su ID.
  * @param residentId  ObjectId del residente
  * @returns IRecord[] | null
  */
-export async function getRecordsByCurrentUser( side: "resident" | "teacher" ) {
-    await dbConnect()
+export async function getRecordsByCurrentUser( side: "resident" | "teacher" ) : Promise< null | RecordPopulated[]>  {
 
     const user = await getCurrentUser()
     if (!user) return null
+
     if (side === "resident") {
-        return await getRecordsByResident(user?._id)
+        return await prisma.record.findMany({
+            where: {
+                respondentId: user.id
+            },
+            include: {
+                surgery: true,
+                respondent: true,
+                reviewer: true
+            },
+            orderBy: {
+                createdAt: 'desc'
+            }
+        })
     } else if (side === "teacher") {
-        return await getRecordsByTeacher(user?._id)
+        return await prisma.record.findMany({
+            where: {
+                reviewerId: user.id
+            },
+            include: {
+                surgery: true,
+                respondent: true,
+                reviewer: true
+            },
+            orderBy: {
+                createdAt: 'desc'
+            }
+        })
     }
+    return null
 }
 
-async function getRecordsByResident(userId: object) {
-    const resident = await Resident.findOne({ user: userId })
-    // console.log("resident", resident)
-    const records = await Record.find({ resident: resident?._id, deleted: false })
-        .populate({ 
-            path: 'teacher',
-            model: Teacher,
-            populate: {
-                path: 'user',
-                model: User,
-                select: 'name'
-            }
-        })
-        .populate({
-            path: 'resident',
-            model: Resident,
-            populate: {
-                path: 'user',
-                model: User,
-                select: 'name'
-            }
-        })
-        .populate({
-            path: 'surgery',
-            model: Surgery,
-            select: 'name',
-        })
-        .sort({ updatedAt: -1 })
-        .lean<IRecord[]>()
-        .exec()
-    
-    // console.log("records", records)
-    return records as (IRecord & {
-        teacher: ITeacher & { user: IUser };
-        surgery: ISurgery;
-    })[];
-}
-
-async function getRecordsByTeacher(userId: object) {
-    const teacher = await Teacher.findOne({ user: userId })
-    const records = await Record.find({
-        teacher: teacher?._id,
-        steps: { $exists: true, $ne: [] },
-        deleted: false
-    })
-        .populate({
-            path: 'resident',
-            model: Resident,
-            populate: {
-                path: 'user',
-                model: User,   
-                select: 'name'
-            }
-        })
-        .populate({
-            path: 'surgery',
-            model: Surgery,
-            select: 'name',
-        })
-        .sort({ createdAt: -1 })
-        .lean<IRecord[]>()
-        .exec()
-    return records
-}
