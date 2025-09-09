@@ -1,10 +1,10 @@
 
-import { IRecord } from "@/models/Record";
 import { SurgeryPieChart } from "./SurgeryPieChart";
 import { Suspense } from "react";
 import { ChartSkeleton } from "./ChartSkeleton";
+import type { RecordPopulated } from "@/types/record";
 
-export async function TotalTypesOfSurgeryForResident({ records }: { records: IRecord[] }) {
+export async function TotalTypesOfSurgeryForResident({ records }: { records: RecordPopulated[] }) {
     const surgeryCount: Record<string, number> = {};
 
     for (const record of records) {

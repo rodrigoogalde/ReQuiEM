@@ -25,7 +25,7 @@ export default async function Page() {
         title="Panel de Usuarios"
         description="Aquí puedes ver, editar y crear nuevos usuarios."
         components={[
-          <Link href="/admin/user/new" key="new-user-link">
+          <Link href="/admin/users/new" key="new-user-link">
             <Button>
               Crear nuevo usuario
             </Button>

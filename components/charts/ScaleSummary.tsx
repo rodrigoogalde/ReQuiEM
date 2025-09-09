@@ -1,11 +1,11 @@
 // app/components/ScaleSummary.tsx
-import { IRecord } from "@/models/Record";
 import { format } from "date-fns";
 import ScaleSummaryChart from "./ScaleSummaryChart";
 import { Suspense } from "react";
 import { ChartSkeleton } from "./ChartSkeleton";
+import type { RecordPopulated } from "@/types/record";
 
-export default async function ScaleSummary({ records }: { records: IRecord[] }) {
+export default async function ScaleSummary({ records }: { records: RecordPopulated[] }) {
   // Sólo consideramos los estados finales
   const validStatuses = ["corrected", "reviewed"];
   const filtered = records.filter(

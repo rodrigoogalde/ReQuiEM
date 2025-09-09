@@ -1,14 +1,18 @@
 'use server'
 
-import dbConnect from "@/lib/dbConnect"
-import { Record } from "@/models/Record"
 import { StepsRecordForm } from "../../stepsForm"
-import { Surgery } from "@/models/Surgery"
+import prisma from "@/lib/prisma";
 
 export default async function EditRecord(props: {params: Promise<{id: string}>}) {
-    await dbConnect()
     const params = await props.params;
-    const record = await Record.findById(params.id).populate({path: 'surgery', model: Surgery})
+    const record = await prisma.record.findUnique({
+        where: { id: params.id },
+        include: {
+            surgery: true,
+            respondent: true,
+            reviewer: true
+        }
+    })
 
 
     if (!record){

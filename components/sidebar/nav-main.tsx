@@ -2,7 +2,7 @@
 
 import { ChevronRight, type LucideIcon } from "lucide-react"
 import { useState, useEffect } from "react"
-
+import Link from "next/link"
 import {
   Collapsible,
   CollapsibleContent,
@@ -18,15 +18,19 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar"
+import { UserWithProfiles } from "@/types/user"
 
 export function NavMain({
+  user,
   items,
 }: {
+  user: UserWithProfiles
   items: {
     title: string
     url: string
     icon?: LucideIcon
     isActive?: boolean
+    showFor?: string[]
     items?: {
       title: string
       url: string
@@ -63,41 +67,59 @@ export function NavMain({
   }
 
   return (
+
     <SidebarGroup>
       <SidebarGroupLabel>Plataforma</SidebarGroupLabel>
       <SidebarMenu>
-        {items.map((item) => (
-          <Collapsible
-            key={item.title}
-            asChild
-            open={openItems.includes(item.title)}
-            onOpenChange={(isOpen) => handleOpenChange(item.title, isOpen)}
-            className="group/collapsible"
-          >
-            <SidebarMenuItem>
-              <CollapsibleTrigger asChild>
-                <SidebarMenuButton tooltip={item.title}>
-                  {item.icon && <item.icon />}
-                  <span>{item.title}</span>
-                  <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
-                </SidebarMenuButton>
-              </CollapsibleTrigger>
-              <CollapsibleContent>
-                <SidebarMenuSub>
-                  {item.items?.map((subItem) => (
-                    <SidebarMenuSubItem key={subItem.title}>
-                      <SidebarMenuSubButton asChild>
-                        <a href={subItem.url}>
-                          <span>{subItem.title}</span>
-                        </a>
-                      </SidebarMenuSubButton>
-                    </SidebarMenuSubItem>
-                  ))}
-                </SidebarMenuSub>
-              </CollapsibleContent>
-            </SidebarMenuItem>
-          </Collapsible>
-        ))}
+        {items
+          .filter((item) => {
+            // Si no hay restricción de perfiles, mostramos el ítem
+            if (!item.showFor) return true;
+
+            // Si el ítem está restringido a 'ADMIN', verificamos si el usuario es admin
+            if (item.showFor?.includes('ADMIN')) return user.admin;
+            
+            // Miramos si el usuario tiene algún perfil que coincida con los tipos en showFor
+            return user.profiles?.some(profile => 
+              item.showFor?.includes(profile.type)
+            ) || false;
+          })
+          .map((item) => (
+
+            <Collapsible
+              key={item.title}
+              asChild
+              open={openItems.includes(item.title)}
+              onOpenChange={(isOpen) => handleOpenChange(item.title, isOpen)}
+              className="group/collapsible"
+            >
+              <SidebarMenuItem>
+                <CollapsibleTrigger asChild>
+                  <Link href={item.url}>
+                    <SidebarMenuButton tooltip={item.title}>
+                      {item.icon && <item.icon />}
+                      <span>{item.title}</span>
+                      { item?.items && <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" /> }
+                    </SidebarMenuButton>
+                  </Link>
+
+                </CollapsibleTrigger>
+                <CollapsibleContent>
+                  <SidebarMenuSub>
+                    {item.items?.map((subItem) => (
+                      <SidebarMenuSubItem key={subItem.title}>
+                        <SidebarMenuSubButton asChild>
+                          <a href={subItem.url}>
+                            <span>{subItem.title}</span>
+                          </a>
+                        </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                    ))}
+                  </SidebarMenuSub>
+                </CollapsibleContent>
+              </SidebarMenuItem>
+            </Collapsible>
+          ))}
       </SidebarMenu>
     </SidebarGroup>
   )

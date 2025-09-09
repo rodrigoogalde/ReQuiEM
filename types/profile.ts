@@ -1,4 +1,4 @@
-import { ProfileType } from "@/generated/prisma"
+import { Prisma, ProfileType } from "@/generated/prisma"
 
 export const PROFILE_TYPE_LABELS = {
     [ProfileType.RESIDENT]: "Residente",
@@ -10,3 +10,11 @@ export const PROFILE_TYPE_LABELS_RESIDENT_TEACHER = {
     [ProfileType.RESIDENT]: "Residente",
     [ProfileType.TEACHER]:  "Profesor",
 };
+
+
+export type ProfilePopulated = Prisma.ProfileGetPayload<{
+    include: {
+        users: true,
+        area: true,
+    }
+}>

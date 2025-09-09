@@ -16,7 +16,7 @@ export default function Unauthorized() {
   const router = useRouter()
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-2 sm:px-4 py-4">
+    <div className="flex items-center justify-center px-2 sm:px-4 py-4">
       <Card className="w-full max-w-xs sm:max-w-md">
         <CardHeader className="flex flex-col items-center pt-6 sm:pt-8">
           <ZapOff className="h-12 w-12 sm:h-16 sm:w-16 text-red-500" />

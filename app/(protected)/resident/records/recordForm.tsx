@@ -18,14 +18,12 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { format } from "date-fns"
 import { es } from "date-fns/locale"
 import { cn } from "@/lib/utils"
-import { ISurgery } from "@/models/Surgery"
-import { ITeacher } from "@/models/Teacher"
-import { IResident } from "@/models/Resident"
-// import { toast } from "sonner"
+import type { Surgery } from "@/generated/prisma"
+import type { User } from "@/generated/prisma"
 
 const recordSchema = z.object({
-    resident: z.string().min(1, "Resident is required"),
-    teacher: z.string().min(1, "Seleccione un profesor"),
+    respondentId: z.string().min(1, "Resident is required"),
+    reviewerId: z.string().min(1, "Seleccione un profesor"),
     patientId: z.string().min(1, "Se requiere ID del paciente").max(6, "El ID del paciente debe tener máximo 6 caracteres"),
     date: z.date().refine((date) => date <= new Date(), {
         message: "La fecha seleccionada aún no ha pasado"
@@ -34,15 +32,15 @@ const recordSchema = z.object({
     residentsYear: z.string().min(1, "Se requiere año de residencia"),
 })
 
-export default function RecordForm({surgeries, teachers, resident}: {surgeries: ISurgery[], teachers: ITeacher[], resident: IResident}) {
+export default function RecordForm({surgeries, respondent, reviewers}: {surgeries: Surgery[], respondent: User, reviewers: User[]}) {
     const router = useRouter()
     const [time, setTime] = useState(format(new Date(), "HH:mm"))
 
     const form = useForm<z.infer<typeof recordSchema>>({
         resolver: zodResolver(recordSchema),
         defaultValues: {
-            resident: resident._id.toString(),
-            teacher: "",
+            respondentId: respondent.id,
+            reviewerId: "",
             patientId: "",
             date: new Date(),
             surgery: "",
@@ -51,7 +49,6 @@ export default function RecordForm({surgeries, teachers, resident}: {surgeries: 
     })
 
     async function onSubmit(data: z.infer<typeof recordSchema>) {
-        // console.log("DATA:", data)
         const fullDate = new Date(data.date);
         const [hours, minutes] = time.split(":").map(Number);
         fullDate.setHours(hours);
@@ -59,8 +56,8 @@ export default function RecordForm({surgeries, teachers, resident}: {surgeries: 
         fullDate.setSeconds(0);
 
         const formData = new FormData()
-        formData.append("resident", data.resident)
-        formData.append("teacher", data.teacher)
+        formData.append("respondentId", data.respondentId)
+        formData.append("reviewerId", data.reviewerId)
         formData.append("patientId", data.patientId)
         formData.append("date", fullDate.toISOString())
         formData.append("surgery", data.surgery)
@@ -68,7 +65,7 @@ export default function RecordForm({surgeries, teachers, resident}: {surgeries: 
         try {
             const recordId = await createRecord(formData)
             // toast.success("Nuevo registro creado")
-            router.push("/resident/complete-record/" + recordId)
+            router.push("/resident/records/" + recordId + "/complete")
             // console.log("DATA:", data)
         } catch (error) {
             console.error("Error creating record:", error)
@@ -77,10 +74,10 @@ export default function RecordForm({surgeries, teachers, resident}: {surgeries: 
 
     return (
         <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 flex flex-col w-full justify-center md:p-10 mt-6">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 flex flex-col w-full md:p-10 mt-6">
                 <FormField
                     control={form.control}
-                    name="teacher"
+                    name="reviewerId"
                     render={({ field }) => (
                         <FormItem>
                             <FormLabel>Profesor</FormLabel>
@@ -92,14 +89,14 @@ export default function RecordForm({surgeries, teachers, resident}: {surgeries: 
                                 </FormControl>
 
                                 <SelectContent>
-                                    {teachers.length > 0 ? (
-                                        teachers.map((teacher) => (
+                                    {reviewers.length > 0 ? (
+                                        reviewers.map((reviewer) => (
                                             <SelectItem
                                                 check={false}
-                                                key={teacher._id.toString()}
-                                                value={teacher._id.toString()}
+                                                key={reviewer.id}
+                                                value={reviewer.id}
                                             >
-                                                {teacher.user.name}
+                                                {reviewer.name}
                                             </SelectItem>
                                         ))
                                     ) : (
@@ -227,7 +224,7 @@ export default function RecordForm({surgeries, teachers, resident}: {surgeries: 
                                     >
                                         {field.value
                                         ? surgeries.find(
-                                            (surgery) => surgery._id.toString() === field.value
+                                            (surgery) => surgery.id === field.value
                                         )?.name
                                         : "Selecciona una cirugía"}
                                         <ChevronsUpDown className="opacity-50" />
@@ -243,16 +240,16 @@ export default function RecordForm({surgeries, teachers, resident}: {surgeries: 
                                         {surgeries.map((surgery) => (
                                         <CommandItem
                                             value={surgery.name}
-                                            key={surgery._id.toString()}
+                                            key={surgery.id}
                                             onSelect={() => {
-                                            form.setValue("surgery", surgery._id.toString())
+                                            form.setValue("surgery", surgery.id)
                                             }}
                                         >
                                             {surgery.name}
                                             <Check
                                             className={cn(
                                                 "ml-auto",
-                                                surgery._id.toString() === field.value ? "opacity-100" : "opacity-0"
+                                                surgery.id === field.value ? "opacity-100" : "opacity-0"
                                             )}
                                             />
                                         </CommandItem>

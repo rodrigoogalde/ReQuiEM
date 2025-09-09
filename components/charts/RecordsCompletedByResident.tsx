@@ -1,12 +1,11 @@
 // components/charts/RecordsCompleted.tsx
-import { IRecord} from "@/models/Record";
 import { format, startOfWeek } from "date-fns";
 import RecordsCompletedClient from "./RecordsCompletedClient";
 import { Suspense } from "react";
 import { ChartSkeleton } from "./ChartSkeleton";
+import type { RecordPopulated } from "@/types/record";
 
-
-export async function RecordsCompleted({ records }: { records: IRecord[] }) {
+export async function RecordsCompleted({ records }: { records: RecordPopulated[] }) {
   const weekMap: Record<string, number> = {};
   const monthMap: Record<string, number> = {};
   const yearMap: Record<string, number> = {};

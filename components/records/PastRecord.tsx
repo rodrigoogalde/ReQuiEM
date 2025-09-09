@@ -7,7 +7,6 @@ import { Head } from "../head/Head";
 import { Badge } from "@/components/ui/badge";
 import { sumaryScalesList } from "@/app/(protected)/teacher/reviewForm";
 import React from "react";
-import { IRecord } from "@/models/Record";
 import { format } from "date-fns"
 import { es } from "date-fns/locale"
 import { Tooltip, TooltipTrigger, TooltipContent } from "../ui/tooltip";
@@ -17,28 +16,60 @@ import { ChevronLeft, NotebookPen } from "lucide-react";
 import Link from "next/link";
 import { Delete } from "../tables/Delete";
 import { deleteRecord } from "@/actions/record/delete";
+import type { RecordPopulated } from "@/types/record";
+import { RECORD_STATUS_LABELS } from "@/types/record";
+import { RecordStatus } from "@/generated/prisma";
 
 
-const statusLabel = {
-  uncompleted: "Incompleto",
-  pending: "Pendiente",
-  corrected: "Corregido",
-  reviewed: "Corregido",
-  canceled: "Cancelado"
-};
 
-export default function PastRecord({ record, side }: { record: IRecord; side: string }) {
-    return (
+export default function PastRecord({ record }: { record: RecordPopulated }) {
+  
+  const getBadgeVariant = (status: RecordStatus) => {
+        switch (status) {
+            case RecordStatus.UNCOMPLETED:
+                return "destructive";
+            case RecordStatus.PENDING:
+                return "yellow";
+            case RecordStatus.CORRECTED:
+                return "success";
+            case RecordStatus.REVIEWED:
+                return "success";
+            case RecordStatus.CANCELED:
+                return "destructive";
+            case RecordStatus.COMPLETED:
+                return "success";
+            default:
+                return "secondary";
+        }
+  };
+
+  // Function to get step background color based on completion status
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const getStepBgColor = (step: any, recordStatus: RecordStatus) => {
+    if (recordStatus === RecordStatus.PENDING && step.completed) {
+      return "bg-primary";
+    }
+    
+    // Assuming you have these properties in your step object
+    const residentDone = step.residentCompleted || step.completed;
+    const teacherDone = step.teacherCompleted || step.reviewed;
+    
+    if (teacherDone && residentDone) return "bg-blue-800";
+    if (teacherDone && !residentDone) return "bg-green-600";
+    if (!teacherDone && residentDone) return "bg-red-600";
+    return "bg-background";
+  };
+
+  return (
       <div className="flex flex-col min-h-screen w-full justify-center mx-auto p-0 sm:p-4 sm:max-w-xl md:max-w-3xl lg:max-w-5xl xl:max-w-6xl">
   
         <Card className="relative">
           <CardHeader className="px-3 sm:px-6">
             <Head
               title={record.surgery?.name || "Cirugía no especificada"}
-              description={`Registro de cirugía realizada por ${record.resident?.user?.name}`}
+              description={`Registro de cirugía realizada por ${record.respondent.name}`}
               components={
-                side === "resident"
-                  ? [
+                   [
                     <div key={"1"} className="w-full flex justify-center space-x-2">
                       <Link href="/resident/records">
                         <Button className="w-full sm:min-w-30" variant="outline">
@@ -46,35 +77,23 @@ export default function PastRecord({ record, side }: { record: IRecord; side: st
                           Volver
                         </Button>
                       </Link>
-                      {record.status === "pending" && (
-                        <Delete 
-                          itemId={record._id.toString()} 
-                          deleteAction={deleteRecord} 
+                      {record.status === RecordStatus.PENDING && (
+                        <Delete
+                          itemId={record.id}
+                          deleteAction={deleteRecord}
                           title="Eliminar registro"
                           description="¿Estás seguro de que deseas eliminar este registro? Esta acción no se puede deshacer."
                           redirectUrl="/resident/records"
                         />
                       )}
-                    </div>
-                  ]
-                  : [
-                    <div key="1" className="w-full flex justify-center space-x-2">
-                      <Link href="/teacher/records" className="w-full sm:w-30">
-                        <Button className="mr-4 w-full" variant="outline">
-                          <ChevronLeft />
-                          Volver
-                        </Button>
-                      </Link>
-                      {record.status === "pending" && (
-                        <Link href={`/teacher/review/${record._id}`} className="w-full sm:w-40">
+                      <Link href={`/teacher/review/${record.id}`} className="w-full sm:w-40">
                           <Button className="w-full">
                             <NotebookPen />
                             Dar Feedback
                           </Button>
                         </Link>
-                      )}
                     </div>
-                    ]
+                  ]
               }
             />
           </CardHeader>
@@ -92,24 +111,18 @@ export default function PastRecord({ record, side }: { record: IRecord; side: st
                 </div>
 
                 <div className="text-sm font-normal leading-none space-y-2">
-                  <p>{record.resident?.user?.name || "No disponible"}</p>
-                  <p>{record.teacher?.user?.name || "No disponible"}</p>
+                  <p>{record.respondent.name || "No disponible"}</p>
+                  <p>{record.reviewer.name || "No disponible"}</p>
                   <p>{format(record.date, "d '/' MMM '/' yyyy ' a las ' HH:mm", { locale: es })}</p>
                   <p>{record.patientId || "No disponible"}</p>
-                  <p>{record.residentsYear || "No disponible"}º año</p>
+                  <p>{record.respondentYear || "No disponible"}º año</p>
                 </div>
               </div>
-                
-            
-              {statusLabel[record.status] === "Corregido" ? (
-                <Badge variant="success" className="absolute md:static capitalize top-5 sm:top-2 right-5 sm:right-25">
-                  {statusLabel[record.status] || "Estado desconocido"}
-                </Badge>
-              ) : (
-                <Badge variant="yellow" className="absolute md:static capitalize top-5 sm:top-2 right-5 sm:right-25">
-                  {statusLabel[record.status] || "Estado desconocido"}
-                </Badge>
-              )}
+
+
+              <Badge variant={getBadgeVariant(record.status)} className="absolute md:static capitalize top-5 sm:top-2 right-5 sm:right-25">
+                {RECORD_STATUS_LABELS[record.status] || "Estado desconocido"}
+              </Badge>
               
 
             </div>
@@ -124,23 +137,23 @@ export default function PastRecord({ record, side }: { record: IRecord; side: st
                   {record.steps.map((step, index) => (
                     <div key={index} className="flex flex-row items-start space-x-3 space-y-0" >
                       <div className={`mt-1 min-w-3 w-3 h-3 rounded-xl border-1 border-primary-foreground outline-2 outline-primary z-10
-                        ${ record.status === "pending" && step.residentDone === true ? "bg-primary"
-                          : step.teacherDone === true && step.residentDone === true ? "bg-blue-800"
-                          : step.teacherDone === true && step.residentDone === false ? "bg-green-600"
-                          : step.teacherDone === false && step.residentDone === true ? "bg-red-600"
-                          : "bg-background"}`
-                      } />
-                      {record.status !== "pending" && (
+                  
+                        ${getStepBgColor(step, record.status)}`}
+                      />
+                      {record.status === RecordStatus.REVIEWED && (
                         <Tooltip>
                           <TooltipTrigger asChild>
-                            <Badge variant="secondary">{step.score}</Badge>
+                            <Badge variant="secondary">{// @ts-expect-error Esto se va a cambiar en el futuro
+                            step.score}</Badge>
                           </TooltipTrigger>
                           <TooltipContent>
-                            <p>{scoreList[step.score]}</p>
+                            <p>{// @ts-expect-error Esto se va a cambiar en el futuro
+                            scoreList[step.score]}</p>
                           </TooltipContent>
                         </Tooltip>
                       )}
-                      <p className="text-sm font-normal">{step.name}</p>
+                      <p className="text-sm font-normal">{// @ts-expect-error Esto se va a cambiar en el futuro
+                      step.name}</p>
                     </div>
                   ))}
                 </>
@@ -148,8 +161,8 @@ export default function PastRecord({ record, side }: { record: IRecord; side: st
                 <p>No hay pasos registrados</p>
               )}
             </div>
-            
-            {record.status !== "pending" && (
+
+            {record.status !== RecordStatus.PENDING && (
               <div className="flex flex-col sm:flex-row my-8 sm:space-x-6 space-y-6 sm:space-y-0">
                 <div className="flex flex-col justify-center space-y-2">
                   <div className="flex flex-row items-center space-x-3">
@@ -196,20 +209,27 @@ export default function PastRecord({ record, side }: { record: IRecord; side: st
             <div className="grid sm:grid-cols-[2fr_8fr] grid-cols-[1fr_250px]">
               {record.osats.map((osat, index) => (
                 <React.Fragment key={index}>
-                  <div className="border-t-1 border-r-1 p-2 font-semibold">{osat.item}</div>
+                  <div className="border-t-1 border-r-1 p-2 font-semibold">{
+                    // @ts-expect-error Esto se va a cambiar en el futuro
+                  osat.item}</div>
                   <ScrollArea className="w-[250px] sm:w-full" scrollToLabelId="focus">
                     <div className="border-t-1 overflow-x-auto mb-2">
                       <div className="flex flex-row justify-between px-1">
-                        {osat.scale.map((scaleItem, idx) => (
+
+                        { // @ts-expect-error Esto se va a cambiar en el futuro
+                        osat.scale.map((scaleItem, idx) => (
                           <div key={idx} className={`flex flex-col items-center w-full my-1
-                            ${scaleItem.punctuation === osat.obtained && (record.status !== "pending") ? "bg-secondary border-foreground/10 border rounded-lg" : ""}`}
-                            id={scaleItem.punctuation === osat.obtained && record.status !== "pending" ? "focus" : ""}>
+                            ${ // @ts-expect-error Esto se va a cambiar en el futuro
+                              scaleItem.punctuation === osat.obtained && (record.status !== RecordStatus.PENDING) ? "bg-secondary border-foreground/10 border rounded-lg" : ""}`}
+                            id={ // @ts-expect-error Esto se va a cambiar en el futuro
+                              scaleItem.punctuation === osat.obtained && record.status !== RecordStatus.PENDING ? "focus" : ""}>
                             <p>{scaleItem.punctuation}</p>
                           </div>
                         ))}
                       </div>
                       <div className="flex flex-row justify-between space-x-2 sm:space-x-20 px-2">
-                        {osat.scale.map((scaleItem, idx) => 
+                        { // @ts-expect-error Esto se va a cambiar en el futuro
+                        osat.scale.map((scaleItem, idx) => 
                           scaleItem.description && (
                               <div key={idx} className="flex-1 items-center min-w-[170px]">
                                 <CardDescription className="text-center">{scaleItem.description}</CardDescription> 
@@ -235,7 +255,7 @@ export default function PastRecord({ record, side }: { record: IRecord; side: st
               <TableBody>
                   <TableRow>
                     <TableCell wrap={true} className="font-semibold">Comentario del residente</TableCell>
-                    <TableCell wrap={true}>{record.residentComment || <p className="text-muted-foreground">Sin comentarios</p>}</TableCell>
+                    <TableCell wrap={true}>{record.respondentComment || <p className="text-muted-foreground">Sin comentarios</p>}</TableCell>
                   </TableRow>
                   <TableRow>
                     <TableCell wrap={true} className="font-semibold">Feedback</TableCell>
@@ -243,16 +263,16 @@ export default function PastRecord({ record, side }: { record: IRecord; side: st
                   </TableRow>
                   <TableRow>
                     <TableCell wrap={true} className="font-semibold">Juicio global residente</TableCell>
-                    <TableCell wrap={true}>{record.residentJudgment}</TableCell>
+                    <TableCell wrap={true}>{record.respondentJudgment}</TableCell>
                   </TableRow>
                   <TableRow>
                     <TableCell wrap={true} className="font-semibold">Juicio global profesor</TableCell>
-                    <TableCell wrap={true}>{record.status === "corrected" ? record.teacherJudgment : ""}</TableCell>
+                    <TableCell wrap={true}>{record.status === RecordStatus.CORRECTED ? record.reviewerJudgment : ""}</TableCell>
                   </TableRow>
                   <TableRow>
                     <TableCell wrap={true} className="font-semibold">Escala resumen</TableCell>
                     <TableCell wrap={true} className="flex flex-row items-start">
-                      {record.status === "corrected" ?
+                      {record.status === RecordStatus.CORRECTED ?
                         <div className="font-semibold mr-4 flex">{record.summaryScale}
                         <p className="text-muted-foreground font-normal ml-2">({sumaryScalesList.find(item => item.value === record.summaryScale)?.label})</p>
                         </div>: ""

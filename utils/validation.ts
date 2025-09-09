@@ -1,20 +1,11 @@
-import { ISurgery } from '@/models/Surgery';
-import { ITeacher } from '@/models/Teacher';
-import { IUser } from '@/models/User';
+import type { Surgery } from "@/generated/prisma";
+import type { User } from "@/generated/prisma";
 
-export function isISurgery(surgery: object | ISurgery): surgery is ISurgery {
+export function isISurgery(surgery: object | Surgery): surgery is Surgery {
     return typeof surgery === 'object' && surgery !== null && 'name' in surgery;
 }
 
-export function isITeacher(teacher: object | ITeacher): teacher is ITeacher {
-    return typeof teacher === 'object' && teacher !== null && 'user' in teacher;
-}
-
-export function isIUser(user: object | IUser): user is IUser {
+export function isIUser(user: object | User): user is User {
     return typeof user === 'object' && user !== null && 'name' in user;
-}
-
-export function isIResident(resident: object | ITeacher): resident is ITeacher {
-    return typeof resident === 'object' && resident !== null && 'user' in resident;
 }
 

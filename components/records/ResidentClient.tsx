@@ -4,8 +4,7 @@ import { useState } from "react";
 import RecordCard from "@/components/cards/record-card";
 import { RecordsFilterInput, RecordsFilterSelect } from "@/components/filters/RecordsFilters";
 import { Head } from "../head/Head";
-import { format } from "date-fns";
-import { isISurgery, isITeacher, isIUser } from "@/utils/validation";
+import { isISurgery } from "@/utils/validation";
 import { Button } from "@/components/ui/button";
 import { PlusIcon } from "lucide-react";
 import Link from "next/link";
@@ -19,18 +18,17 @@ import {
   PaginationNext,
   PaginationEllipsis,
 } from "@/components/ui/pagination";
+import { RECORD_STATUS_LABELS, type RecordPopulated } from "@/types/record";
 
-interface RecordType {
-  _id: string;
-  surgery: { name: string };
-  teacher: { user: { name: string } };
-  date: string | Date;
-  status: string;
-}
+
+const statusLabels = {
+  ALL: "Todos",
+  ...RECORD_STATUS_LABELS,
+};
 
 const PAGE_SIZE = 12;
 
-export default function ResidentRecordsClient({ records }: { records: RecordType[] }) {
+export default function ResidentRecordsClient({ records }: { records: RecordPopulated[] }) {
   const [searchSurgery, setSearchSurgery] = useState("");
   const [searchTeacher, setSearchTeacher] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
@@ -38,9 +36,9 @@ export default function ResidentRecordsClient({ records }: { records: RecordType
 
   if (!records || records.length === 0) {
     return (
-      <div className="min-h-screen flex flex-col relative">
+      <div className=" flex flex-col relative">
         <div className="leading-none text-center pt-10">No tienes registros todavía</div>
-        <Link href="/resident/new-record">
+        <Link href="/resident/records/new">
           <Button className="fixed bottom-20 right-20" >
             <PlusIcon className="mr-2" />
             Crear Registro
@@ -50,23 +48,15 @@ export default function ResidentRecordsClient({ records }: { records: RecordType
     )
   }
 
-  const statusLabels = {
-    all: "Todos",
-    pending: "Pendiente",
-    corrected: "Corregido",
-  };
-  const statusOptions = ["all", "pending", "corrected"];
-
   const filteredRecords = records.filter((r) => {
     const validSurgery = isISurgery(r.surgery) && typeof r.surgery.name === "string";
-    const validTeacher = isITeacher(r.teacher) && isIUser(r.teacher.user) && typeof r.teacher.user.name === "string";
+    const validTeacher = r.reviewer && typeof r.reviewer.name === "string";
 
     if (validSurgery && validTeacher) {
       const matchesSearch = r.surgery.name.toLowerCase().includes(searchSurgery.toLowerCase());
-      const matchesTeacher = r.teacher.user.name.toLowerCase().includes(searchTeacher.toLowerCase());
-      const matchesStatus = statusFilter === "all" || r.status === statusFilter
-        || (r.status === "reviewed" && statusFilter === "corrected") || !statusFilter;
-      return matchesSearch && matchesStatus && matchesTeacher;
+      const matchesTeacher = r.reviewer.name.toLowerCase().includes(searchTeacher.toLowerCase());
+      const matchesStatus = statusFilter === "ALL" || statusFilter === "" || r.status === statusFilter;
+      return matchesSearch && matchesTeacher && matchesStatus;
     }
     return true;
   });
@@ -87,7 +77,7 @@ export default function ResidentRecordsClient({ records }: { records: RecordType
   const pages = getPages(currentPage, totalPages);
 
   return (
-    <div className="min-h-screen bg-background flex flex-col relative">
+    <div className="bg-background flex flex-col relative">
       <Head
         title="Tus Registros"
         description="Aquí puedes ver y crear nuevos registros"
@@ -109,7 +99,6 @@ export default function ResidentRecordsClient({ records }: { records: RecordType
               statusFilter={statusFilter}
               setStatusFilter={setStatusFilter}
               statusLabels={statusLabels}
-              statusOptions={statusOptions}
             />
           </div>,
           <Link href="/resident/new-record" key="3">
@@ -122,14 +111,9 @@ export default function ResidentRecordsClient({ records }: { records: RecordType
       />
       <div className="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:h-125 content-start">
         {pageRecords.map((r) => (
-          <Link key={r._id.toString()} href={`/resident/records/${r._id}`}>
+          <Link key={r.id} href={`/resident/records/${r.id}`}>
             <RecordCard
-              surgery={isISurgery(r.surgery) ? r.surgery.name : "Sin cirugía"}
-              date={format(new Date(r.date), "dd/MM/yy")}
-              time={format(new Date(r.date), "HH:mm")}
-              counterpartRole="Profesor"
-              counterpart={isITeacher(r.teacher) && isIUser(r.teacher.user) ? (r.teacher.user.name || "") : "Sin profesor"}
-              dot={r.status === "corrected"}
+              record={r}
             />
           </Link>
         ))}
@@ -185,7 +169,7 @@ export default function ResidentRecordsClient({ records }: { records: RecordType
         </Pagination>
       )}
 
-      <Link href="/resident/new-record" className="">
+      <Link href="/resident/records/new" className="">
         <Button className="fixed bottom-10 right-10 sm:hidden" >
           <PlusIcon className=""/>
           Crear Registro

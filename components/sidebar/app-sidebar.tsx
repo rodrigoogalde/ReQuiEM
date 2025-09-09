@@ -2,12 +2,6 @@
 
 import * as React from "react"
 import {
-  LifeBuoy,
-  BookOpen,
-  Bot,
-  Send,
-  Settings2,
-  Paperclip,
   ArrowLeft,
 } from "lucide-react"
 
@@ -24,119 +18,16 @@ import {
   SidebarProvider
 } from "@/components/ui/sidebar"
 import { NavFooter } from "./nav-footer"
-import { User } from "@/generated/prisma"
 import { useRouter } from "next/navigation";
 import { Button } from "../ui/button"
-
-// This is sample data.
-const data = {
-  user: {
-    name: "shadcn",
-    email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
-  },
-  navMain: [
-    {
-      title: "Mis Registros",
-      url: "#",
-      icon: Paperclip,
-      isActive: true,
-      items: [
-        {
-          title: "Todos",
-          url: "#",
-        },
-        {
-          title: "Nuevo Registro",
-          url: "#",
-        },
-        {
-          title: "Analitica",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Mi Área",
-      url: "#",
-      icon: Bot,
-      items: [
-        {
-          title: "Genesis",
-          url: "#",
-        },
-        {
-          title: "Explorer",
-          url: "#",
-        },
-        {
-          title: "Quantum",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Reportes",
-      url: "#",
-      icon: BookOpen,
-      items: [
-        {
-          title: "Exportadores",
-          url: "#",
-        },
-        {
-          title: "Dashboards",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Administrador",
-      url: "#",
-      icon: Settings2,
-      items: [
-        {
-          title: "Usuarios",
-          url: "/admin/users",
-        },
-        {
-          title: "Perfiles",
-          url: "/admin/profiles",
-        },
-        {
-          title: "Áreas",
-          url: "/admin/areas",
-        },
-        {
-          title: "Cirugias",
-          url: "/admin/surgeries",
-        },
-        {
-          title: "Registros",
-          url: "/admin/records",
-        },
-      ],
-    },
-  ],
-  navFooter: [
-    {
-      title: "Ayuda",
-      url: "/contact",
-      icon: LifeBuoy,
-    },
-    {
-      title: "Ayudanos a mejorar!",
-      url: "/contact",
-      icon: Send,
-    },
-  ],
-}
+import { config } from "./sidebar-config"
+import { UserWithProfiles } from "@/types/user"
 
 export function AppSidebar({
     user,
     children,
     ...props
-}: React.ComponentProps<typeof Sidebar> & { user: User | null}) {
+}: React.ComponentProps<typeof Sidebar> & { user: UserWithProfiles | null}) {
     const router = useRouter();
     return (
         <SidebarProvider>
@@ -145,8 +36,8 @@ export function AppSidebar({
                     <NavHead />
                 </SidebarHeader>
                 <SidebarContent>
-                    <NavMain items={data.navMain} />
-                    <NavFooter items={data.navFooter} className="mt-auto" />
+                    { user && <NavMain items={config.navMain} user={user} /> }
+                    <NavFooter items={config.navFooter} className="mt-auto" />
                 </SidebarContent>
                 <SidebarFooter>
                     <NavUser user={user} />

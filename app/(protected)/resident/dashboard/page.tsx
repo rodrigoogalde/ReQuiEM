@@ -1,25 +1,31 @@
-import { getUserResident } from "@/actions/resident/getByCurrentUser";
+
 import { RecordsCompleted } from "@/components/charts/RecordsCompletedByResident";
 import ScaleSummary from "@/components/charts/ScaleSummary";
 import { TotalTypesOfSurgeryForResident } from "@/components/charts/TotalTipesOfSurgeryForResident";
 import { DownloadRecordsButton } from "@/components/records/DownloadRecordsButton";
 import StepsCompletedInTime from "@/components/charts/StepsCompletedInTime";
 import { Head } from "@/components/head/Head";
-import { Surgery } from "@/models/Surgery";
-import { IRecord, Record } from "@/models/Record";
-import dbConnect from "@/lib/dbConnect";
+import { getCurrentUser } from "@/actions/user/getUser";
+import prisma from "@/lib/prisma";
 
 export default async function DashboardPage() {
-  await dbConnect();
-  const resident = await getUserResident();
+  const user = await getCurrentUser();
 
-  if (!resident) {
-    return <p className="text-gray-500">Residente no encontrado.</p>;
+  if (!user) {
+    return <p className="text-gray-500">Usuario no encontrado.</p>;
   }
 
-  const records = await Record.find({ resident: resident._id, deleted: false })
-                                  .populate({ path: "surgery", model: Surgery, select: "name" })
-                                  .lean<IRecord[]>();
+  const records = await prisma.record.findMany({
+    where: {
+      respondentId: user.id,
+      deleted: false
+    },
+    include: {
+      surgery: true,
+      respondent: true,
+      reviewer: true
+    },
+  });
 
   if (!records || records.length === 0) {
     return (

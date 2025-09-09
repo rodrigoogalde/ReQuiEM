@@ -18,31 +18,31 @@ import {
 } from "@/components/ui/form"
 import { Slider } from "@/components/ui/slider"
 import { Textarea } from "@/components/ui/textarea"
-import { IRecord } from "@/models/Record"
+import type { RecordPopulated } from "@/types/record"
 import { completeRecord } from '@/actions/record/complete'
 
 const stepsRecordSchema = z.object({
-  residentJudgment: z.number(),
+  respondentJudgment: z.number(),
   steps: z.array(
     z.object({
       name: z.string(),
-      residentDone: z.boolean(),
+      respondentDone: z.boolean(),
     })
   ),
-  residentComment: z.string(),
+  respondentComment: z.string(),
 });
 
-export function StepsRecordForm({record} : {record: IRecord}) {
+export function StepsRecordForm({record} : {record: RecordPopulated}) {
     const router = useRouter()
     const form = useForm<z.infer<typeof stepsRecordSchema>>({
         resolver: zodResolver(stepsRecordSchema),
         defaultValues: {
-            residentJudgment: 5,
+            respondentJudgment: 5,
             steps: record.surgery.steps.map((s) => ({
                 name: s,
-                residentDone: false
+                respondentDone: false
             })),
-            residentComment: '',
+            respondentComment: '',
         },
     })
 
@@ -54,13 +54,13 @@ export function StepsRecordForm({record} : {record: IRecord}) {
 
     async function onSubmit(data: z.infer<typeof stepsRecordSchema>) {
         const formData = new FormData()
-        formData.append('recordId', record._id.toString())
-        formData.append('residentJudgment', String(data.residentJudgment))
-        formData.append('residentComment', data.residentComment)
+        formData.append('recordId', record.id)
+        formData.append('respondentJudgment', String(data.respondentJudgment))
+        formData.append('respondentComment', data.respondentComment)
 
         data.steps.forEach((step, index) => {
             formData.append(`steps.${index}.name`, step.name)
-            formData.append(`steps.${index}.residentDone`, String(step.residentDone))
+            formData.append(`steps.${index}.respondentDone`, String(step.respondentDone))
         })
 
         try {
@@ -87,7 +87,7 @@ export function StepsRecordForm({record} : {record: IRecord}) {
             <FormField
               key={field.id}
               control={form.control}
-              name={`steps.${index}.residentDone`}
+              name={`steps.${index}.respondentDone`}
               render={({ field }) => (
                 <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md">
                   <FormControl>
@@ -109,7 +109,7 @@ export function StepsRecordForm({record} : {record: IRecord}) {
 
         <FormField
             control={form.control}
-            name="residentJudgment"
+            name="respondentJudgment"
             render={({ field }) => (
             <FormItem className="flex flex-col items-start space-x-3 space-y-0 rounded-md">
                 <FormLabel className="text-base font-semibold">Juicio Global</FormLabel>
@@ -135,7 +135,7 @@ export function StepsRecordForm({record} : {record: IRecord}) {
 
         <FormField
           control={form.control}
-          name="residentComment"
+          name="respondentComment"
           render={({ field }) => (
             <FormItem>
               <FormLabel className="text-base font-semibold mb-2">Comentario</FormLabel>

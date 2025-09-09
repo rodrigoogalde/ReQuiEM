@@ -75,9 +75,9 @@ export function UserForm({ user, profiles }: Props) {
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Nombre del Perfil</FormLabel>
+              <FormLabel>Nombre del Usuario</FormLabel>
               <FormControl>
-                <Input placeholder="Profesor de Urologia" {...field} />
+                <Input placeholder="Juan Pérez" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
