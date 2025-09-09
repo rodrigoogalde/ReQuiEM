@@ -1,26 +1,14 @@
 'use server'
 
-import { ISurgery, Surgery } from "@/models/Surgery"
-import dbConnect from "@/lib/dbConnect"
-import { Area } from "@/models/Area"
+import prisma from "@/lib/prisma"
+import type { Prisma } from "@/generated/prisma";
 
-export async function getSurgeries(): Promise<ISurgery[]> {
-    await dbConnect()
+type SurgeryWithArea = Prisma.SurgeryGetPayload<{ include: { area: true } }>;
 
-    // Ensure the Area model is connected to the database
-    // This is just to ensure the Area model is connected, as it is used in the populate method.
-    await Area.find()
-
-    // Fetch all surgeries from the database
-    const surgeries = await Surgery
-        .find({deleted: false})
-        .sort({ createdAt: -1 })
-        .populate({
-            path: "area",
-            model: Area
-        })
-        .lean<ISurgery[]>()
-        .exec()
+export async function getSurgeries(): Promise<SurgeryWithArea[]> {
+    const surgeries = await prisma.surgery.findMany({
+        include: { area: true },
+    });
 
     return JSON.parse(JSON.stringify(surgeries))
 }

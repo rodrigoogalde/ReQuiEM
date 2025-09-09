@@ -25,11 +25,11 @@ import { Input } from "@/components/ui/input"
 import { createSurgery } from "@/actions/surgery/createSurgery"
 import { toast } from "sonner"
 import { PlusIcon, Trash2Icon } from "lucide-react"
-import { ISurgery } from "@/models/Surgery"
+import type { Surgery, Area } from "@/generated/prisma"
 import { useRouter } from "next/navigation"
 import { updateSurgery } from "@/actions/surgery/updateSurgery"
-import { IArea } from "@/models/Area"
 import { Textarea } from "@/components/ui/textarea"
+import { OSAT } from "@/types/surgery"
 
 export const surgerySchema = z.object({
     name: z.string().min(1, "El nombre de la cirugía es requerido"),
@@ -51,7 +51,7 @@ export const surgerySchema = z.object({
     ).min(1, "Por lo menos un paso OSAT es requerido"),
 });
 
-export function SurgeryForm({surgery, areas}: {surgery?: ISurgery, areas: IArea[]}) {
+export function SurgeryForm({surgery, areas}: {surgery?: Surgery, areas: Area[]}) {
     const router = useRouter()
     // 1. Define your form.
     const form = useForm<z.infer<typeof surgerySchema>>({
@@ -59,11 +59,12 @@ export function SurgeryForm({surgery, areas}: {surgery?: ISurgery, areas: IArea[
         defaultValues: {
             name: surgery?.name || "",
             description: surgery?.description || "",
-            area: surgery?.area._id.toString() || "",
+            area: surgery?.areaId || "",
             steps: surgery?.steps.map((step) => ({
                 name: step,
             })) || [{ name: "" }],
-            osats: surgery?.osats.map((osat) => ({
+            // @ts-expect-error TODO: Mover osat a un modelo propio
+            osats: surgery?.osats?.map((osat: OSAT) => ({
                 item: osat.item,
                 scale: osat.scale.map((s) => ({ punctuation: s.punctuation.toString(), description: s.description || "" })),
             })) || [
@@ -71,7 +72,23 @@ export function SurgeryForm({surgery, areas}: {surgery?: ISurgery, areas: IArea[
                     item: "",
                     scale: [
                         {
-                            punctuation: "",
+                            punctuation: "1",
+                            description: "",
+                        },
+                        {
+                            punctuation: "2",
+                            description: "",
+                        },
+                        {
+                            punctuation: "3",
+                            description: "",
+                        },
+                        {
+                            punctuation: "4",
+                            description: "",
+                        },
+                        {
+                            punctuation: "5",
                             description: "",
                         },
                     ],
@@ -81,11 +98,11 @@ export function SurgeryForm({surgery, areas}: {surgery?: ISurgery, areas: IArea[
     })
 
 
-  // This in oly for the steps form, beacuse you can add more steps
-  const { fields, append, remove } = useFieldArray({
-    control: form.control,
-    name: "steps",
-  })
+    // This in oly for the steps form, beacuse you can add more steps
+    const { fields, append, remove } = useFieldArray({
+        control: form.control,
+        name: "steps",
+    })
 
     // This in oly for the osats form, beacuse you can add more steps
     const { fields: osatFields, append: osatAppend, remove: osatRemove } = useFieldArray({
@@ -113,7 +130,7 @@ export function SurgeryForm({surgery, areas}: {surgery?: ISurgery, areas: IArea[
         });
 
         if (surgery) {
-            formData.append("surgeryId", surgery._id.toString())
+            formData.append("surgeryId", surgery.id)
             await updateSurgery(formData)
             toast.success("Cirugía actualizada correctamente")
         } else {
@@ -252,7 +269,7 @@ export function SurgeryForm({surgery, areas}: {surgery?: ISurgery, areas: IArea[
                     </FormControl>
                     <SelectContent>
                     {areas.map((area) => (
-                        <SelectItem key={area._id.toString()} value={area._id.toString()}>
+                        <SelectItem key={area.id} value={area.id}>
                         {area.name}
                         </SelectItem>
                     ))}

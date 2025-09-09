@@ -19,7 +19,6 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
-  SidebarRail,
   SidebarInset,
   SidebarTrigger,
   SidebarProvider
@@ -141,7 +140,7 @@ export function AppSidebar({
     const router = useRouter();
     return (
         <SidebarProvider>
-            <Sidebar collapsible="icon" {...props}>
+            <Sidebar collapsible="icon" variant="inset" {...props}>
                 <SidebarHeader>
                     <NavHead />
                 </SidebarHeader>
@@ -152,7 +151,6 @@ export function AppSidebar({
                 <SidebarFooter>
                     <NavUser user={user} />
                 </SidebarFooter>
-                <SidebarRail />
             </Sidebar>
             <SidebarInset>
                 <header className="flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">

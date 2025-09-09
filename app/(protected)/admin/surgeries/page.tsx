@@ -13,7 +13,6 @@ import { deleteSurgery } from "@/actions/surgery/deleteSurgery";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Edit } from "lucide-react";
-import { ISurgery } from "@/models/Surgery";
 import { Head } from "@/components/head/Head";
 import { Delete } from "@/components/tables/Delete";
   
@@ -39,19 +38,19 @@ export default async function Page() {
                 </TableRow>
             </TableHeader>
             <TableBody>
-                {surgeries.map((surgery: ISurgery) => (
-                    <TableRow key={surgery._id.toString()}>
+                {surgeries.map((surgery) => (
+                    <TableRow key={surgery.id}>
                         <TableCell>{surgery.name}</TableCell>
                         <TableCell>{surgery.description}</TableCell>
                         <TableCell>{surgery.area.name}</TableCell>
                         <TableCell className="flex items-center">
-                            <Link href={`/admin/surgeries/edit/${surgery._id}`}>
+                            <Link href={`/admin/surgeries/edit/${surgery.id}`}>
                                 <Button size='icon' variant='outline' className="mr-2">
                                     <Edit />
                                 </Button>
                             </Link>
                             <Delete 
-                                itemId={surgery._id.toString()} 
+                                itemId={surgery.id} 
                                 deleteAction={deleteSurgery} 
                                 title="Eliminar cirugía"
                                 description="¿Estás seguro de que deseas eliminar esta cirugía? Esta acción no se puede deshacer."

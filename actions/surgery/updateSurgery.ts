@@ -1,10 +1,9 @@
 'use server'
 
-import { ISurgery, Surgery } from "@/models/Surgery"
-import dbConnect from "@/lib/dbConnect"
+import type { Surgery } from "@/generated/prisma"
+import prisma from "@/lib/prisma"
 
-export async function updateSurgery(formData: FormData): Promise<ISurgery> {
-    await dbConnect()
+export async function updateSurgery(formData: FormData): Promise<Surgery> {
 
     const name = formData.get("name")
     const description = formData.get("description")
@@ -64,14 +63,17 @@ export async function updateSurgery(formData: FormData): Promise<ISurgery> {
       return { item, scale: completeScale }
     })
 
-    // --- 4) Rehydrate into the shape your Zod schema expects ---
-    const raw = { name, description, area, steps, osats }
-
     // --- 6) Persist & return a POJO ---
-    const doc = await Surgery.findByIdAndUpdate(
-        surgeryId, 
-        raw
-    )
+    const doc = await prisma.surgery.update({
+        where: { id: surgeryId },
+        data: {
+            name: String(name),
+            description: String(description),
+            areaId: String(area),
+            steps,
+            osats,
+        },
+    })
 
     return JSON.parse(JSON.stringify(doc))
 }

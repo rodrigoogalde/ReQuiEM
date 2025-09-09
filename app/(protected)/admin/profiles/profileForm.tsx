@@ -19,7 +19,9 @@ import { Input } from '@/components/ui/input'
 import { toast } from 'sonner'
 import { Area } from '@/generated/prisma'
 import { Profile } from '@/generated/prisma'
-import { PROFILE_TYPE_LABELS } from '@/types/profile'
+import { PROFILE_TYPE_LABELS_RESIDENT_TEACHER } from '@/types/profile'
+import { createProfile } from '@/actions/profile/create'
+import { updateProfile } from '@/actions/profile/update'
 
 
 // Esquema Zod para validar email y lista de profesores
@@ -52,11 +54,11 @@ export function ProfileForm({ profile, areas }: Props) {
       formData.append('areaId', values.area);
 
       if (profile) {
-        formData.append('id', profile.id)
-        // await updateProfile(formData)
+        formData.append('profileId', profile.id)
+        await updateProfile(formData)
         toast.success('Perfil actualizado correctamente')
       } else {
-        // await createProfile(formData)
+        await createProfile(formData)
         toast.success('Perfil creado correctamente')
       }
 
@@ -98,7 +100,7 @@ export function ProfileForm({ profile, areas }: Props) {
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  {Object.entries(PROFILE_TYPE_LABELS).map(([value, label]) => (
+                  {Object.entries(PROFILE_TYPE_LABELS_RESIDENT_TEACHER).map(([value, label]) => (
                     <SelectItem key={value} value={value}>
                       {label}
                     </SelectItem>

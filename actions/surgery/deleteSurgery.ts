@@ -1,16 +1,14 @@
 'use server'
 
-import { Surgery } from "@/models/Surgery"
-import dbConnect from "@/lib/dbConnect"
+
+import prisma from "@/lib/prisma"
 import { revalidatePath } from "next/cache"
 
 export async function deleteSurgery(surgeryId: string): Promise<void> {
-    await dbConnect()
-    if (!surgeryId) {
-        throw new Error("Surgery ID is required")
-    }
-
-    await Surgery.findByIdAndUpdate(surgeryId, { deleted: true })
+    await prisma.surgery.update({
+        where: { id: surgeryId },
+        data: { deleted: true },
+    })
 
 
     revalidatePath("/admin/surgeries")

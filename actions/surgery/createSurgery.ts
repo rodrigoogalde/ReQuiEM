@@ -1,10 +1,9 @@
 'use server'
 
-import { ISurgery, Surgery } from "@/models/Surgery"
-import dbConnect from "@/lib/dbConnect"
+import type { Surgery } from "@/generated/prisma"
+import prisma from "@/lib/prisma"
 
-export async function createSurgery(formData: FormData): Promise<ISurgery> {
-    await dbConnect()
+export async function createSurgery(formData: FormData): Promise<Surgery> {
 
     const name = formData.get("name")
     const description = formData.get("description")
@@ -27,7 +26,7 @@ export async function createSurgery(formData: FormData): Promise<ISurgery> {
         const m = key.match(/^osats\.(\d+)\./)
         if (m) osatIdxs.add(Number(m[1]))
     }
-          const osats = Array.from(osatIdxs)
+    const osats = Array.from(osatIdxs)
     .sort((a, b) => a - b)
     .map((i) => {
       const item = String(formData.get(`osats.${i}.item`) ?? '')
@@ -59,12 +58,16 @@ export async function createSurgery(formData: FormData): Promise<ISurgery> {
       return { item, scale: completeScale }
     })
 
-    // --- 4) Rehydrate into the shape your Zod schema expects ---
-    const raw = { name, description, area, steps, osats }
 
-    // --- 6) Persist & return a POJO ---
-    await dbConnect()
-    const doc = await Surgery.create(raw)
+    const doc = await prisma.surgery.create({
+        data: {
+            name: String(name),
+            description: String(description),
+            areaId: String(area),
+            steps: steps,
+            osats: osats,
+        },
+    })
 
     return JSON.parse(JSON.stringify(doc))
 }

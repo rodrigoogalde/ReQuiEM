@@ -17,6 +17,8 @@ import { Input } from '@/components/ui/input'
 import { toast } from 'sonner'
 import type { Prisma, Profile } from '@/generated/prisma'
 import { MultiSelect } from '@/components/ui/multi-select'
+import { updateUser } from '@/actions/user/update'
+import { createUser } from '@/actions/user/create'
 
 export type UserWithProfiles = Prisma.UserGetPayload<{ include: { profiles: true } }>;
 
@@ -46,14 +48,14 @@ export function UserForm({ user, profiles }: Props) {
       const formData = new FormData()
       formData.append('name', values.name)
       formData.append('email', values.email);
-      formData.append('profiles', JSON.stringify(values.profiles));
+      formData.append('profilesIds', JSON.stringify(values.profiles));
 
       if (user) {
         formData.append('id', user.id)
-        // await updateUser(formData)
+        await updateUser(formData)
         toast.success('Usuario actualizado correctamente')
       } else {
-        // await createUser(formData)
+        await createUser(formData)
         toast.success('Usuario creado correctamente')
       }
 

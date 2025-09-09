@@ -14,6 +14,7 @@ import Link from "next/link";
 import { Edit } from "lucide-react";
 import { Head } from "@/components/head/Head";
 import { Delete } from "@/components/tables/Delete";
+import { deleteUser } from "@/actions/user/delete";
 
 export default async function Page() {
   const users = await prisma.user.findMany({ include: { profiles: true } });
@@ -55,13 +56,7 @@ export default async function Page() {
                 </Link>
                 <Delete
                   itemId={user.id.toString()}
-                  deleteAction={async () => {
-                    //TODO: Mover a actions/user/delete.ts
-                    'use server'
-                    await prisma.user.delete({
-                      where: { id: user.id },
-                    })
-                  }}
+                  deleteAction={deleteUser}
                   title="Eliminar usuario"
                   description="¿Estás seguro de que deseas eliminar este usuario? Esta acción no se puede deshacer."
                 />

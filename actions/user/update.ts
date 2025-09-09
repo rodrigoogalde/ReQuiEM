@@ -1,28 +1,25 @@
 'use server'
 
-import { User } from "@/models/User";
-import dbConnect from "@/lib/dbConnect";
+import type { User } from "@/generated/prisma"
+import prisma from "@/lib/prisma"
 
-export async function updateUser(formData: FormData) {
-  await dbConnect();
-  const userId = formData.get("id");
-  const name = formData.get("name");  
-  const rut = formData.get("rut");
-  const phone = formData.get("phone");
-  const birthdate = formData.get("birthdate");
-  const image = formData.get("image");  
+// 2) Server Action para crear un usuario
+export async function updateUser(formData: FormData) : Promise<User> {
+  const profilesIds = JSON.parse(String(formData.get("profilesIds"))) as string[];
 
-  if (!userId || typeof userId !== "string") {
-    throw new Error("User ID is required");
-  }
 
-  const user = await User.findById(userId)
-  if (name) user.name = name.toString()
-  if (rut) user.rut = rut.toString()
-  if (phone) user.phone = phone.toString() 
-  if (birthdate) user.birthdate = new Date(birthdate as string);
-  if (image) user.image = image.toString()
+  const user = await prisma.user.update({
+    where: { id: String(formData.get("id")) },
+    data: {
+      name: String(formData.get("name")),
+      email: String(formData.get("email")),
+      profiles: {
+        set: profilesIds.map(id => ({ id }))
+      }
+    }
+  })
 
-  await user.save();
-  return;
+  // 6) Retornar objeto serializable
+  return JSON.parse(JSON.stringify(user))
 }
+

@@ -1173,7 +1173,7 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
 												<CommandItem
 													onSelect={handleClear}
 													className="flex-1 justify-center cursor-pointer">
-													Clear
+													Borrar
 												</CommandItem>
 												<Separator
 													orientation="vertical"
@@ -1184,7 +1184,7 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
 										<CommandItem
 											onSelect={() => setIsPopoverOpen(false)}
 											className="flex-1 justify-center cursor-pointer max-w-full">
-											Close
+											Cerrar
 										</CommandItem>
 									</div>
 								</CommandGroup>

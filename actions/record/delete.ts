@@ -1,13 +1,15 @@
 'use server'
 
-import { Record } from '@/models/Record'
-import dbConnect from '@/lib/dbConnect'
+import prisma from "@/lib/prisma"
+
 import { revalidatePath } from "next/cache"
 
 export async function deleteRecord(recordId: string): Promise<void> {
-    await dbConnect()
 
-    await Record.findByIdAndUpdate(recordId, { deleted: true })
+    await prisma.record.update({
+        where: { id: recordId },
+        data: { deleted: true },
+    })
 
     revalidatePath("/admin/records")
 }

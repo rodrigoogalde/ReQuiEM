@@ -14,6 +14,8 @@ import Link from "next/link";
 import { Edit } from "lucide-react";
 import { Head } from "@/components/head/Head";
 import { Delete } from "@/components/tables/Delete";
+import { PROFILE_TYPE_LABELS } from "@/types/profile";
+import { deleteProfile } from "@/actions/profile/delete";
 
 export default async function Page() {
   const profiles = await prisma.profile.findMany({ include: { area: true } });
@@ -36,7 +38,7 @@ export default async function Page() {
         <TableHeader>
           <TableRow>
             <TableHead>Nombre</TableHead>
-            <TableHead>Descripción</TableHead>
+            <TableHead>Tipo</TableHead>
             <TableHead>Área</TableHead>
             <TableHead>Acciones</TableHead>
           </TableRow>
@@ -45,23 +47,17 @@ export default async function Page() {
           {profiles.map((profile) => (
             <TableRow key={profile.id.toString()}>
               <TableCell>{profile.name || "Sin nombre"}</TableCell>
-              <TableCell>{profile.type || "Sin descripción"}</TableCell>
+              <TableCell>{PROFILE_TYPE_LABELS[profile.type] || "Sin tipo"}</TableCell>
               <TableCell>{profile.area.name || "Sin área"}</TableCell>
               <TableCell className="flex items-center">
-                <Link href={`profile/edit/${profile.id}`}>
+                <Link href={`profiles/edit/${profile.id}`}>
                   <Button size="icon" variant="outline" className="mr-2">
                     <Edit />
                   </Button>
                 </Link>
                 <Delete
-                  itemId={profile.id.toString()}
-                  deleteAction={async () => {
-                    //TODO: Mover a actions/profile/delete.ts
-                    'use server'
-                    await prisma.profile.delete({
-                      where: { id: profile.id },
-                    })
-                  }}
+                  itemId={profile.id}
+                  deleteAction={deleteProfile}
                   title="Eliminar perfil"
                   description="¿Estás seguro de que deseas eliminar este perfil? Esta acción no se puede deshacer."
                 />

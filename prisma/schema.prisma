@@ -23,6 +23,8 @@ model User {
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @default(now())
   profiles      Profile[]
+  respondentRecords Record[] @relation("RespondentRecords")
+  reviewerRecords   Record[] @relation("ReviewerRecords")
 }
 
 model Account {
@@ -84,9 +86,6 @@ model Profile {
   areaId     String
   area       Area        @relation(fields: [areaId], references: [id], onDelete: Cascade)
 
-  recordsAsRespondent Record[] @relation("RespondentRecords")
-  recordsAsReviewer   Record[] @relation("ReviewerRecords")
-
   @@unique([areaId, type])
 }
 
@@ -108,9 +107,9 @@ model Surgery {
   id          String             @id @default(cuid())
   name        String
   description String
-  
-  deleted     Boolean
-  osats       Json
+
+  deleted     Boolean          @default(false)
+  osats       Json[]
   steps       String[]
 
   areaId      String
@@ -135,7 +134,7 @@ enum RecordStatus {
 model Record {
   id          String             @id @default(cuid())
   date             DateTime       @db.Date
-  deleted          Boolean?      @default(false)
+  deleted          Boolean      @default(false)
   feedback         String?
   patientId        String
 
@@ -150,13 +149,13 @@ model Record {
   status           RecordStatus         @default(UNCOMPLETED)
 
   respondentId     String
-  respondent       Profile        @relation("RespondentRecords",fields: [respondentId], references: [id], onDelete: Cascade)
+  respondent       User        @relation("RespondentRecords",fields: [respondentId], references: [id], onDelete: Cascade)
 
   reviewerId       String
-  reviewer         Profile        @relation("ReviewerRecords", fields: [reviewerId], references: [id], onDelete: Cascade)
+  reviewer         User        @relation("ReviewerRecords", fields: [reviewerId], references: [id], onDelete: Cascade)
 
-  osats            Json
-  steps            Json
+  osats            Json[]
+  steps            Json[]
 
   surgeryId        String        
   surgery          Surgery       @relation(fields: [surgeryId], references: [id], onDelete: Cascade)

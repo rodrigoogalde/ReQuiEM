@@ -1,14 +1,11 @@
 'use server'
 
-import dbConnect from "@/lib/dbConnect"
-import { Area, IArea } from "@/models/Area"
+import prisma from "@/lib/prisma"
+import type { Area } from "@/generated/prisma"
 
-export async function getAllAreas(): Promise<IArea[]> {
-  await dbConnect()
-
-  const areas = await Area.find({ deleted: false })
-    .lean<IArea[]>()
-    .exec()
+export async function getAllAreas(): Promise<Area[]> {
+  const areas = await prisma.area.findMany({})
+  // Convert to JSON-serializable format
 
   return JSON.parse(JSON.stringify(areas))
 }
