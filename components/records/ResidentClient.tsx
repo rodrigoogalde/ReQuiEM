@@ -101,7 +101,7 @@ export default function ResidentRecordsClient({ records }: { records: RecordPopu
               statusLabels={statusLabels}
             />
           </div>,
-          <Link href="/resident/new-record" key="3">
+          <Link href="/resident/records/new" key="3">
             <Button className="hidden sm:flex" >
               <PlusIcon/>
               Crear Registro

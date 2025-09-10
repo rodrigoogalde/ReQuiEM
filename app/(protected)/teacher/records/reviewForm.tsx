@@ -14,10 +14,10 @@ import { Label } from "@radix-ui/react-label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Slider } from "@/components/ui/slider"
 import { Textarea } from "@/components/ui/textarea"
-import { IRecord } from "@/models/Record"
 import { reviewRecord } from "@/actions/record/review"
 import { format } from "date-fns"
 import { es } from "date-fns/locale"
+import { RecordPopulated } from "@/types/record"
 
 const reviewRecordSchema = z.object({
   steps: z.array(
@@ -33,8 +33,8 @@ const reviewRecordSchema = z.object({
       obtained: z.number().min(0),
     })
   ),
-  teacherJudgment: z.number(),
-  summaryScale: z.enum(['A','B','C','D','E']),
+  reviewerJudgment: z.number(),
+  summaryScale: z.string(),
   feedback: z.string(),
 });
 
@@ -53,7 +53,7 @@ export const scoreList = {
   'n/a': 'No aplica'
 }
 
-export function ReviewRecordForm({record} : {record: IRecord}) {
+export function ReviewRecordForm({record} : {record: RecordPopulated}) {
   const router = useRouter()
   const [scores, setScores] = useState<string[]>(Array(record.steps.length).fill('a'))
   
@@ -61,15 +61,19 @@ export function ReviewRecordForm({record} : {record: IRecord}) {
     resolver: zodResolver(reviewRecordSchema),
     defaultValues: {
       steps: record.steps.map((s) => ({
+        // @ts-expect-error Se van a resolver los pasos
         name: s.name,
+        // @ts-expect-error Se van a resolver los pasos
         teacherDone: s.teacherDone,
         score: 'a',
       })),
       osats: record.osats.map((o) => ({
+        // @ts-expect-error Se van a resolver los pasos
         item: o.item,
+        // @ts-expect-error Se van a resolver los pasos
         obtained: o.obtained || 1,
       })),
-      teacherJudgment: record.teacherJudgment || 5,
+      reviewerJudgment: record.reviewerJudgment || 5,
       summaryScale: record.summaryScale || 'A',
       feedback: record.feedback || '',
     },
@@ -96,7 +100,7 @@ export function ReviewRecordForm({record} : {record: IRecord}) {
   async function onSubmit(data: z.infer<typeof reviewRecordSchema>) {
     const formData = new FormData()
     
-    formData.append('recordId', record._id.toString())
+    formData.append('recordId', record.id)
     
     data.steps.forEach((step, index) => {
       formData.append(`steps.${index}.name`, step.name)
@@ -109,7 +113,7 @@ export function ReviewRecordForm({record} : {record: IRecord}) {
       formData.append(`osats.${index}.obtained`, String(osat.obtained))
     })
 
-    formData.append('teacherJudgment', String(data.teacherJudgment))
+    formData.append('reviewerJudgment', String(data.reviewerJudgment))
     formData.append('summaryScale', data.summaryScale)
     formData.append('feedback', data.feedback)
 
@@ -117,7 +121,7 @@ export function ReviewRecordForm({record} : {record: IRecord}) {
 
       await reviewRecord(formData);
       toast.success("Registro completado correctamente")
-      router.push(`/teacher/records/${record._id}`)
+      router.push(`/teacher/records/${record.id}`)
     } catch (error) {
       console.log("Error al completar el registro:", error)
       toast.error("Error al completar el registro")
@@ -136,7 +140,7 @@ export function ReviewRecordForm({record} : {record: IRecord}) {
           </div>
           <div className="flex flex-col">
             <Label>{record.surgery.name}</Label>
-            <Label>{record.resident.user.name}</Label>
+            <Label>{record.respondent.name}</Label>
             <Label>{record.patientId}</Label>
             <Label>{format(record.date, "d '/' MMM '/' yyyy ' a las ' HH:mm", { locale: es })}</Label>
           </div>
@@ -180,6 +184,7 @@ export function ReviewRecordForm({record} : {record: IRecord}) {
                       </SelectGroup>
                     </SelectContent>
                   </Select>
+                  {/* @ts-expect-error Se van a resolver los pasos */}
                   <FormLabel>{record.steps[index].name}</FormLabel>
                   <FormMessage className="text-xs"/>
                 </FormItem>
@@ -197,12 +202,16 @@ export function ReviewRecordForm({record} : {record: IRecord}) {
               name={`osats.${index}.obtained`}
               render={({ field }) => (
               <FormItem className="flex flex-col items-start space-x-3 space-y-0 rounded-md">
+                {/* @ts-expect-error Se van a resolver los pasos */}
                 <FormLabel className="text-sm mb-2">{record.osats[index].item}</FormLabel>
                 <FormControl>
                   <Slider
+                    // @ts-expect-error Se van a resolver los pasos
                     max={Math.max(...record.osats[index].scale.map(s => s.punctuation))}
+                    // @ts-expect-error Se van a resolver los pasos
                     min={Math.min(...record.osats[index].scale.map(s => s.punctuation))}
                     step={1}
+                    // @ts-expect-error Se van a resolver los pasos
                     labels={record.osats[index].scale.map(s => s.description?.toString() || '')}
                     defaultValue={[field.value]}
                     onValueChange={(vals) => {
@@ -220,7 +229,7 @@ export function ReviewRecordForm({record} : {record: IRecord}) {
 
         <FormField
           control={form.control}
-          name="teacherJudgment"
+          name="reviewerJudgment"
           render={({ field }) => (
           <FormItem className="flex flex-col items-start space-x-3 space-y-0 rounded-md">
             <FormLabel className="text-lg font-semibold mb-2 mt-4">Juicio Global</FormLabel>

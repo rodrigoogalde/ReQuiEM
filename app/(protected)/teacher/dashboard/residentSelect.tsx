@@ -2,15 +2,14 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { IResident } from "@/models/Resident";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useSearchParams, useRouter } from 'next/navigation'
+import type { User } from "@/generated/prisma";
 
-
-export default function ResidentSelect({ residents }: { residents: IResident[] }) {
+export default function ResidentSelect({ residents }: { residents: User[] }) {
   const searchParams = useSearchParams()
   const router = useRouter();
-  const initialId = searchParams.get("resident") || residents[0]?._id.toString();
+  const initialId = searchParams.get("resident") || residents[0]?.id;
   const [selectedId, setSelectedId] = useState<string>(initialId);
 
   useEffect(() => {
@@ -30,8 +29,8 @@ export default function ResidentSelect({ residents }: { residents: IResident[] }
       </SelectTrigger>
       <SelectContent>
         {residents.map((resident) => (
-          <SelectItem value={resident._id.toString()} key={resident._id.toString()}>
-            {resident.user?.name || "Sin nombre"}
+          <SelectItem value={resident.id.toString()} key={resident.id.toString()}>
+            {resident.name || "Sin nombre"}
           </SelectItem>
         ))}
       </SelectContent>

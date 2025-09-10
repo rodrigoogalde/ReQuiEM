@@ -7,7 +7,6 @@ import {
   LogOut,
   Sun,
   Moon,
-  LogIn,
 } from "lucide-react"
 
 import {
@@ -29,14 +28,13 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import { useTheme } from "next-themes"
-import { Button } from "../ui/button"
 import { User } from "@/generated/prisma"
 import Link from "next/link"
 
 export function NavUser({
   user,
 }: {
-  user: User | null
+  user: User
 }) {
   const { isMobile } = useSidebar()
   const { theme, setTheme } = useTheme()
@@ -48,7 +46,6 @@ export function NavUser({
   return (
     <SidebarMenu>
       <SidebarMenuItem>
-        {user && (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton
@@ -109,21 +106,6 @@ export function NavUser({
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
-        )} 
-        {!user && (
-          <SidebarMenuButton
-            size="lg"
-            className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
-          >
-            <Link href="/login" className="w-full">
-              <Button className="w-full" >
-                <LogIn className="size-4" />
-                Iniciar sesión
-              </Button>
-            </Link>
-
-          </SidebarMenuButton>
-        )}
       </SidebarMenuItem>
     </SidebarMenu>
   )

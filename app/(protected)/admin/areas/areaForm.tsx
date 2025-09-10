@@ -18,6 +18,7 @@ import { toast } from "sonner"
 import { Area } from "@/generated/prisma"
 import { useRouter } from "next/navigation"
 import { createArea } from "@/actions/area/create"
+import { updateArea } from "@/actions/area/update"
 
 export const areaFormSchema = z.object({
   name: z.string().min(1, {
@@ -46,7 +47,7 @@ export function AreaForm({area}: {area?: Area}) {
         formData.append("description", data.description)
         if (area) {
             formData.append("id", area.id)
-            // await updateArea(formData)
+            await updateArea(formData)
             // Update existing area
             toast.success("Área actualizada correctamente")
         } else {

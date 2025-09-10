@@ -8,18 +8,18 @@ import { Download } from "lucide-react";
 
 export function DownloadRecordsButton({ side }: { side: "resident" | "teacher"  }) {
   const headers = [
-    { key: "_id", label: "ID" },
+    { key: "id", label: "ID" },
     { key: "date", label: "Fecha" },
     { key: "status", label: "Estado" },
     { key: "patientId", label: "RUT Paciente" },
-    { key: "resident.user.name", label: "Residente" },
-    { key: "residentsYear", label: "Año Residente" },
-    { key: "teacher.user.name", label: "Profesor" },
+    { key: "respondent.name", label: "Residente" },
+    { key: "respondentYear", label: "Año Residente" },
+    { key: "reviewer.name", label: "Profesor" },
     { key: "surgery.name", label: "Cirugía" },
-    { key: "residentJudgment", label: "Juicio Residente" },
-    { key: "teacherJudgment", label: "Juicio Profesor" },
+    { key: "reviewerJudgment", label: "Juicio Residente" },
+    { key: "reviewerJudgment", label: "Juicio Profesor" },
     { key: "summaryScale", label: "Escala Resumen" },
-    { key: "residentComment", label: "Comentario Residente" },
+    { key: "respondentComment", label: "Comentario Residente" },
     { key: "feedback", label: "Feedback Profesor" }
   ];
 

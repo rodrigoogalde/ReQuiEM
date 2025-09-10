@@ -22,6 +22,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "../ui/button"
 import { config } from "./sidebar-config"
 import { UserWithProfiles } from "@/types/user"
+import Link from "next/link"
 
 export function AppSidebar({
     user,
@@ -36,18 +37,19 @@ export function AppSidebar({
                     <NavHead />
                 </SidebarHeader>
                 <SidebarContent>
+                    { !user && <Button asChild><Link href="/login">Iniciar sesión</Link></Button> }
                     { user && <NavMain items={config.navMain} user={user} /> }
                     <NavFooter items={config.navFooter} className="mt-auto" />
                 </SidebarContent>
                 <SidebarFooter>
-                    <NavUser user={user} />
+                    { user && <NavUser user={user} /> }
                 </SidebarFooter>
             </Sidebar>
             <SidebarInset>
                 <header className="flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
                     <div className="flex items-center gap-2 px-4">
                         <SidebarTrigger className="-ml-1" />
-                        <Button variant="link" onClick={() => router.back()}><ArrowLeft className="h-2 w-2" />Volver</Button>
+                        <Button variant="link" onClick={() => router.back()}><ArrowLeft size={10} />Volver</Button>
                     </div>
                 </header>
                 {children}

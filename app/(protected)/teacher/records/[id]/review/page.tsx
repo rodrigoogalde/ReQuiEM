@@ -1,7 +1,7 @@
 'use server'
 
 import { getRecordByID } from "@/actions/record/getByID"
-import { ReviewRecordForm } from "../../reviewForm"
+import { ReviewRecordForm } from "../../reviewForm";
 
 
 export default async function ReviewRecord(props: {params: Promise<{id: string}>}) {

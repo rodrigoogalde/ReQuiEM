@@ -1,11 +1,12 @@
 import { redirect } from "next/navigation";
-import { getRole } from "@/actions/user/getRole";
+import { getCurrentUser } from "@/actions/user/getUser";
+import { ProfileType } from "@/generated/prisma";
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
 
-  const roleInfo = await getRole();
+  const user = await getCurrentUser();
 
-  if (roleInfo?.role !== "teacher") {
+  if (!user?.profiles.some((profile) => profile.type === ProfileType.TEACHER)) {
     redirect("/unauthorized"); 
   }
 

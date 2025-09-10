@@ -2,22 +2,21 @@
 import { updateStatus } from "@/actions/record/updateStatus";
 import PastRecord from "@/components/records/PastRecord";
 import { RecordStatus } from "@/generated/prisma";
-import prisma from "@/lib/prisma";
 import { redirect } from "next/navigation";
+import { getCurrentUser } from "@/actions/user/getUser";
+import { getRecordByID } from "@/actions/record/getByID";
 
 export default async function Page(props: {params: Promise<{id: string}>}) {
   const { id } = await props.params;
-  const record = await prisma.record.findUnique({
-    where: { id: id },
-    include: {
-      surgery: true,
-      respondent: true,
-      reviewer: true
-    }
-  });
+  const currentUser = await getCurrentUser();
+  const record = await getRecordByID(id);
 
   if (!record) {
     return <div>No se encontró el registro</div>;
+  }
+
+  if (!currentUser) {
+    return <div>No se encontró el usuario</div>;
   }
 
   if (record.status === RecordStatus.COMPLETED) {
@@ -30,7 +29,7 @@ export default async function Page(props: {params: Promise<{id: string}>}) {
 
   return(
     <div className="flex flex-col items-center">
-      <PastRecord record={record} />
+      <PastRecord record={record} currentUser={currentUser} />
     </div>
   )
 }

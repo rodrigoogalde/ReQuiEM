@@ -1,29 +1,23 @@
 import { getRecordByID } from "@/actions/record/getByID";
 import PastRecord from "@/components/records/PastRecord";
-import { SearchX } from "lucide-react";
+import { getCurrentUser } from "@/actions/user/getUser";
 
 export default async function Page(props: {params: Promise<{id: string}>}) {
-  let params;
-  try {
-    params = await props.params;
-  } catch (error) {
-    console.error("Error al obtener los parámetros:", error);
-    return <div>Error al cargar los parámetros</div>;
-  }
-  const record = await getRecordByID(params.id);
+  const { id } = await props.params;
+  const currentUser = await getCurrentUser();
+  const record = await getRecordByID(id);
 
   if (!record) {
-    return (
-      <div className="flex flex-col items-center mt-30 font-semibold">
-        No se encontró la cirugía
-        <SearchX className="w-3xl mt-10" />
-      </div>
-    );
+    return <div>No se encontró el registro</div>;
+  }
+
+  if (!currentUser) {
+    return <div>No se encontró el usuario</div>;
   }
 
   return(
     <div className="flex flex-col items-center">
-      <PastRecord record={record} side="teacher"/>
+      <PastRecord record={record} currentUser={currentUser}/>
     </div>
   )
 }

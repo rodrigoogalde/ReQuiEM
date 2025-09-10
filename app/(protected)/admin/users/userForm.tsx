@@ -19,6 +19,7 @@ import type { Prisma, Profile } from '@/generated/prisma'
 import { MultiSelect } from '@/components/ui/multi-select'
 import { updateUser } from '@/actions/user/update'
 import { createUser } from '@/actions/user/create'
+import { Checkbox } from '@/components/ui/checkbox'
 
 export type UserWithProfiles = Prisma.UserGetPayload<{ include: { profiles: true } }>;
 
@@ -26,6 +27,7 @@ const userFormSchema = z.object({
   name:  z.string().min(1, 'El nombre es requerido'),
   email: z.string().min(1, 'El email es requerido').email('El email no es válido'),
   profiles: z.array(z.string()).min(1, 'El perfil es requerido'),
+  admin: z.boolean().optional(),
 })
 
 type UserFormValues = z.infer<typeof userFormSchema>
@@ -38,7 +40,8 @@ export function UserForm({ user, profiles }: Props) {
     defaultValues: { 
       name: user?.name || '', 
       email: user?.email || '', 
-      profiles: user?.profiles.map(profile => profile.id) || [] 
+      profiles: user?.profiles.map(profile => profile.id) || [],
+      admin: user?.admin || false,
     },
   })
 
@@ -49,6 +52,7 @@ export function UserForm({ user, profiles }: Props) {
       formData.append('name', values.name)
       formData.append('email', values.email);
       formData.append('profilesIds', JSON.stringify(values.profiles));
+      formData.append('admin', JSON.stringify(values.admin));
 
       if (user) {
         formData.append('id', user.id)
@@ -117,6 +121,19 @@ export function UserForm({ user, profiles }: Props) {
                     />
                 </FormControl>
               <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="admin"
+          render={({ field }) => (
+            <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+              <FormControl>
+                <Checkbox checked={field.value} onCheckedChange={field.onChange} />
+              </FormControl>
+              <FormLabel>Administrador</FormLabel>
             </FormItem>
           )}
         />

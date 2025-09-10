@@ -1,53 +1,37 @@
 "use server";
 
-import { Record } from "@/models/Record";
-import { Teacher } from "@/models/Teacher";
-import { Resident } from "@/models/Resident";
 import { emailService } from "@/lib/email/email.service";
-import { User } from "@/models/User";
-import { Surgery } from "@/models/Surgery";
+import prisma from "@/lib/prisma";
 import { getCurrentUser } from "../user/getUser";
+import { RecordStatus } from "@/generated/prisma";
 
 export async function reviewRecord(formData: FormData) {
-  const recordId = formData.get("recordId");
-  const feedback = formData.get("feedback");
-  const teacherJudgment = formData.get("teacherJudgment");
-  const summaryScale = formData.get("summaryScale");
-  const osats = formData.get("osats");
-
-  if (!recordId || typeof recordId !== "string") {
-    throw new Error("Record ID is required");
-  }
-
-  // Get current user (teacher) for the email
   const user = await getCurrentUser();
 
   if (!user) {
     throw new Error("User not authenticated");
   }
+  const recordId = formData.get("recordId");
+  const feedback = formData.get("feedback");
+  const reviewerJudgment = formData.get("reviewerJudgment");
+  const summaryScale = formData.get("summaryScale");
 
-  const teacher = await Teacher.findOne({ user: user._id }).populate({
-    path: "user",
-    model: User,
-  });
-  if (!teacher) {
-    throw new Error("Teacher not found");
+  if (!recordId || typeof recordId !== "string") {
+    throw new Error("Record ID is required");
   }
 
-  // Update record
-  const record = await Record.findById(recordId).populate({
-    path: "surgery",
-    model: Surgery,
+  const record = await prisma.record.findUnique({
+    where: { id: recordId },
+    include: {
+      respondent: true,
+      reviewer: true,
+      surgery: true,
+    },
   });
+
   if (!record) {
     throw new Error("Record not found");
   }
-
-  record.status = "corrected";
-  if (feedback) record.feedback = feedback.toString();
-  if (teacherJudgment) record.teacherJudgment = Number(teacherJudgment);
-  if (summaryScale) record.summaryScale = summaryScale.toString();
-  if (osats) record.osats = JSON.parse(osats.toString());
 
   const stepsIdxs = new Set<number>();
   for (const key of formData.keys()) {
@@ -74,49 +58,65 @@ export async function reviewRecord(formData: FormData) {
       obtained: Number(formData.get(`osats.${i}.obtained`) ?? 0),
     }));
 
-  for (let i = 0; i < record.steps.length; i++) {
-    const newStep = steps.find((s) => s.name === record.steps[i].name);
+  for (let i = 0; i < steps.length; i++) {
+    const newStep = steps.find((s) => s.name === steps[i].name);
     if (newStep) {
-      record.steps[i].teacherDone = newStep.teacherDone;
-      record.steps[i].score = newStep.score;
+      steps[i].teacherDone = newStep.teacherDone;
+      steps[i].score = newStep.score;
     }
   }
 
-  for (let i = 0; i < record.osats.length; i++) {
-    const newOsat = osatsArray.find((o) => o.item === record.osats[i].item);
+  for (let i = 0; i < osatsArray.length; i++) {
+    const newOsat = osatsArray.find((o) => o.item === osatsArray[i].item);
     if (newOsat) {
-      record.osats[i].obtained = newOsat.obtained;
+      osatsArray[i].obtained = newOsat.obtained;
     }
   }
 
-  await record.save();
+  const final_steps = steps.map((step) => ({
+    name: step.name,
+    // @ts-expect-error residentDone is not defined in Step
+    residentDone: record?.steps.find((s) => s.name === step.name)?.residentDone,
+    teacherDone: step.teacherDone,
+    score: step.score,
+  }));
 
-  // Get resident info for the email
-  const resident = await Resident.findById(record.resident).populate({
-    path: "user",
-    model: User,
-  });
-  if (!resident?.user) {
-    console.error("Could not find resident for email notification");
-    return record._id.toString();
-  }
+  const final_osats = osatsArray.map((osat) => ({
+    item: osat.item,
+    // @ts-expect-error scale is not defined in OSAT
+    scale: record?.osats.find((s) => s.item === osat.item)?.scale,
+    obtained: osat.obtained,
+  }));
+
+  await prisma.record.update({
+    where: { id: recordId },
+    data: {
+      steps: final_steps,
+      osats: final_osats,
+      reviewerJudgment: Number(reviewerJudgment),
+      status: RecordStatus.CORRECTED,
+      summaryScale: summaryScale ? summaryScale.toString() : undefined,
+      feedback: feedback ? feedback.toString() : undefined,
+    },
+  })
+
+
 
   // Send email notification to resident
   try {
-    await emailService.sendRecordCorrectedEmail(resident.user.email, {
+    await emailService.sendRecordCorrectedEmail(record.respondent.email, {
       user: {
-        id: resident.user._id.toString(),
-        name: resident.user.name || "Residente",
-        email: resident.user.email,
-        image: resident.user.image,
+        id: record.respondent.id,
+        name: record.respondent.name || "Residente",
+        email: record.respondent.email,
       },
       record: {
-        id: record._id.toString(),
+        id: record.id,
         title: record.surgery.name,
-        teacherName: teacher.user.name || "Profesor",
-        teacherEmail: teacher.user.email,
+        teacherName: record.reviewer.name || "Profesor",
+        teacherEmail: record.reviewer.email,
         correctedAt: new Date().toISOString(),
-        comments: record.feedback,
+        comments: record.feedback || "",
       },
     });
   } catch (error) {
@@ -124,5 +124,5 @@ export async function reviewRecord(formData: FormData) {
     // Don't throw the error, as the record was updated successfully
   }
 
-  return record._id.toString();
+  return record.id;
 }

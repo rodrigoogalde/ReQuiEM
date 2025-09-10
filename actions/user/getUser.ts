@@ -12,7 +12,9 @@ export async function getCurrentUser() : Promise<null | UserWithProfiles> {
     // Fetch the user from the database
     const user = await prisma.user.findUnique({
       where: { email: session.user.email},
-      include: { profiles: true },
+      include: { 
+        profiles: { include: { area: true } }
+       },
     });
     if (!user) return null;
 
@@ -20,9 +22,10 @@ export async function getCurrentUser() : Promise<null | UserWithProfiles> {
 }
 
 
-export async function getUser(id: string) {
+export async function getUser(id: string) : Promise<null | UserWithProfiles> {
   const user = await prisma.user.findUnique({
     where: { id },
+    include: { profiles: { include: { area: true } } },
   });
   return user;
 }

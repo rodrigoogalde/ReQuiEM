@@ -1,13 +1,31 @@
 import NextAuth from "next-auth"
 import { PrismaAdapter } from '@auth/prisma-adapter'
 import prisma from '@/lib/prisma'
-import authConfig from "@/auth.config"
 import { emailService } from "@/lib/email/email.service"
 import { EmailTypesEnum } from "@/lib/email/types/email-types.enum"
-
+import GoogleProvider from "next-auth/providers/google";
+import MicrosoftEntraID from "@auth/core/providers/microsoft-entra-id";
 
 export const { signIn, signOut, auth, handlers } = NextAuth({
   adapter: PrismaAdapter(prisma),
+  providers: [
+      GoogleProvider({
+        clientId:     process.env.AUTH_GOOGLE_ID!,       // tu ENV para Google
+        clientSecret: process.env.AUTH_GOOGLE_SECRET!,   // tu ENV para Google
+        // ⚠️ aquí habilitas el linking automático si ya existe el email
+        allowDangerousEmailAccountLinking: true,
+      }),
+      MicrosoftEntraID({
+        clientId:     process.env.AUTH_MICROSOFT_ENTRA_ID_ID!,
+        clientSecret: process.env.AUTH_MICROSOFT_ENTRA_ID_SECRET!,
+        issuer:       `https://login.microsoftonline.com/${process.env.AUTH_MICROSOFT_ENTRA_ID_ISSUER}/v2.0`,
+        authorization: {
+          params: { prompt: "select_account" },
+        },
+        // ⚠️ y aquí también
+        allowDangerousEmailAccountLinking: true,
+      }),
+    ],
   session: {
     strategy: "jwt",
   },
@@ -39,5 +57,4 @@ export const { signIn, signOut, auth, handlers } = NextAuth({
       }
     }
   },
-  ...authConfig,
 })

@@ -1,5 +1,6 @@
 'use server'
 
+import { RecordStatus } from "@/generated/prisma";
 import { StepsRecordForm } from "../../stepsForm"
 import prisma from "@/lib/prisma";
 
@@ -17,6 +18,10 @@ export default async function EditRecord(props: {params: Promise<{id: string}>})
 
     if (!record){
         return <div>No se encontró el registro</div>
+    }
+
+    if (record.status !== RecordStatus.UNCOMPLETED) {
+        return <div>El registro ya se completó</div>
     }
 
     return (

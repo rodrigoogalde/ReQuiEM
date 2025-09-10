@@ -12,6 +12,7 @@ export async function createUser(formData: FormData) : Promise<User> {
     data: {
       name: String(formData.get("name")),
       email: String(formData.get("email")),
+      admin: formData.get("admin") === "true",
       profiles: {
         connect: profilesIds.map(id => ({ id }))
       }

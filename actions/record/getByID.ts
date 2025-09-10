@@ -1,42 +1,26 @@
 'use server'
 
-import { Record, IRecord} from '@/models/Record'
-import dbConnect from '@/lib/dbConnect'
-import { Surgery } from '@/models/Surgery';
-import { Resident } from '@/models/Resident';
-import { User } from '@/models/User';
-
+import prisma from "@/lib/prisma";
+import type { RecordPopulated } from "@/types/record";
 /**
  * Obtiene un registro por su ID
  * @param recordId  ObjectId del record
  * @returns IRecord | null
  */
-export async function getRecordByID(recordId: string): Promise<IRecord | null> {
-  await dbConnect();
-  // console.log("\n Getting record by ID:", recordId);
-  const record = await Record
-    .findById(recordId)
-    .where({ deleted: false })
-    .populate({
-      path: 'resident',
-      model: Resident,
-      populate: { path: 'user', model: User }
-    })
-    .populate({
-      path: 'teacher',
-      populate: { path: 'user', model: User }
-    })
-    .populate({
-      path: 'surgery', 
-      model: Surgery,
-    })
-    .lean<IRecord>()
-    .exec();
+export async function getRecordByID(recordId: string): Promise<RecordPopulated | null> {
+  const record = await prisma.record.findUnique({
+    where: { id: recordId },
+    include: {
+      surgery: true,
+      respondent: true,
+      reviewer: true
+    }
+  })
   
   // console.log("\n Record found:", record);
 
   if (!record) return null;
 
-  return JSON.parse(JSON.stringify(record));
+  return record;
 }
 

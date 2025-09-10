@@ -12,7 +12,7 @@ export default function Area({areas} : {areas: AreaPopulated[]}) {
   return (
     <>
       {areas.map((area: AreaPopulated) => (
-        <div key={area.id} className="mb-16">
+        <div key={area.id} className="mb-10">
           <Head
             title={area.name}
             description={area.description}
@@ -34,7 +34,7 @@ export default function Area({areas} : {areas: AreaPopulated[]}) {
                 </TableHeader>
                 <TableBody>
                   {profile.users.map((user) => (
-                    <TableRow key={user.id} onClick={() => router.push(`/area/${user.id}`)}>
+                    <TableRow key={user.id} onClick={() => router.push(`/area/${user.id}`)} className="hover:cursor-pointer hover:bg-muted">
                       <TableCell>
                         <StrAvatar 
                           color={isTailwindColor(user.image) ? user.image : 'gray'}

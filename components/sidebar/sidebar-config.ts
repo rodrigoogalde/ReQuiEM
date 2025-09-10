@@ -2,10 +2,11 @@ import { ProfileType } from "@/generated/prisma"
 import {
   LifeBuoy,
   BookOpen,
-  Bot,
+  Stethoscope,
   Send,
   Settings2,
   Paperclip,
+  Book,
 } from "lucide-react"
 
 export const config = {
@@ -32,9 +33,26 @@ export const config = {
         ],
     },
     {
+        title: "Registros por revisar",
+        url: "#",
+        icon: Book,
+        isActive: true,
+        showFor: [ProfileType.TEACHER],
+        items: [
+            {
+            title: "Todos",
+            url: "/teacher/records",
+            },
+            {
+            title: "Analitica",
+            url: "/teacher/dashboard",
+            },
+        ],
+    },
+    {
         title: "Mi Área",
         url: "/area",
-        icon: Bot,
+        icon: Stethoscope,
         showFor: [ProfileType.RESIDENT, ProfileType.TEACHER],
     },
     {
@@ -49,7 +67,7 @@ export const config = {
         },
         {
           title: "Dashboards",
-          url: "#",
+          url: "/teacher/dashboard",
         },
       ],
     },

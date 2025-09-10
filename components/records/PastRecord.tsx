@@ -5,24 +5,25 @@ import { ScrollArea, ScrollBar } from "../ui/scroll-area";
 import { Table, TableBody, TableCell, TableHeader, TableHead, TableRow } from "@/components/ui/table";
 import { Head } from "../head/Head";
 import { Badge } from "@/components/ui/badge";
-import { sumaryScalesList } from "@/app/(protected)/teacher/reviewForm";
+import { sumaryScalesList } from "@/app/(protected)/teacher/records/reviewForm";
 import React from "react";
 import { format } from "date-fns"
 import { es } from "date-fns/locale"
 import { Tooltip, TooltipTrigger, TooltipContent } from "../ui/tooltip";
-import { scoreList } from "@/app/(protected)/teacher/reviewForm";
+import { scoreList } from "@/app/(protected)/teacher/records/reviewForm";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, NotebookPen } from "lucide-react";
+import { NotebookPen } from "lucide-react";
 import Link from "next/link";
 import { Delete } from "../tables/Delete";
 import { deleteRecord } from "@/actions/record/delete";
 import type { RecordPopulated } from "@/types/record";
 import { RECORD_STATUS_LABELS } from "@/types/record";
 import { RecordStatus } from "@/generated/prisma";
+import type { User } from "@/generated/prisma";
 
 
 
-export default function PastRecord({ record }: { record: RecordPopulated }) {
+export default function PastRecord({ record, currentUser }: { record: RecordPopulated, currentUser: User }) {
   
   const getBadgeVariant = (status: RecordStatus) => {
         switch (status) {
@@ -71,13 +72,7 @@ export default function PastRecord({ record }: { record: RecordPopulated }) {
               components={
                    [
                     <div key={"1"} className="w-full flex justify-center space-x-2">
-                      <Link href="/resident/records">
-                        <Button className="w-full sm:min-w-30" variant="outline">
-                          <ChevronLeft />
-                          Volver
-                        </Button>
-                      </Link>
-                      {record.status === RecordStatus.PENDING && (
+                      {record.status === RecordStatus.PENDING && currentUser.id === record.respondent.id && (
                         <Delete
                           itemId={record.id}
                           deleteAction={deleteRecord}
@@ -86,12 +81,14 @@ export default function PastRecord({ record }: { record: RecordPopulated }) {
                           redirectUrl="/resident/records"
                         />
                       )}
-                      <Link href={`/teacher/review/${record.id}`} className="w-full sm:w-40">
+                      {record.status === RecordStatus.PENDING && currentUser.id === record.reviewer.id && (
+                        <Link href={`/teacher/records/${record.id}/review`} className="w-full sm:w-40">
                           <Button className="w-full">
                             <NotebookPen />
                             Dar Feedback
                           </Button>
                         </Link>
+                      )}
                     </div>
                   ]
               }
@@ -220,9 +217,9 @@ export default function PastRecord({ record }: { record: RecordPopulated }) {
                         osat.scale.map((scaleItem, idx) => (
                           <div key={idx} className={`flex flex-col items-center w-full my-1
                             ${ // @ts-expect-error Esto se va a cambiar en el futuro
-                              scaleItem.punctuation === osat.obtained && (record.status !== RecordStatus.PENDING) ? "bg-secondary border-foreground/10 border rounded-lg" : ""}`}
+                              scaleItem.punctuation === osat.obtained.toString() && (record.status !== RecordStatus.PENDING) ? "bg-secondary border-foreground/10 border rounded-lg" : ""}`}
                             id={ // @ts-expect-error Esto se va a cambiar en el futuro
-                              scaleItem.punctuation === osat.obtained && record.status !== RecordStatus.PENDING ? "focus" : ""}>
+                              scaleItem.punctuation === osat.obtained.toString() && record.status !== RecordStatus.PENDING ? "focus" : ""}>
                             <p>{scaleItem.punctuation}</p>
                           </div>
                         ))}

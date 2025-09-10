@@ -1,7 +1,5 @@
 'use server'
 
-import { getTeacherByUserID } from "@/actions/teacher/getByID";
-import { getTeacherResidents } from "@/actions/teacher/getResidents";
 import { getCurrentUser } from "@/actions/user/getUser";
 import ResidentSelect from "./residentSelect";
 import { RecordsCompleted } from "@/components/charts/RecordsCompletedByResident";
@@ -11,10 +9,8 @@ import { Suspense } from "react";
 import Loading from "@/app/loading";
 import StepsCompletedInTime from "@/components/charts/StepsCompletedInTime";
 import ScaleSummary from "@/components/charts/ScaleSummary";
-import { IRecord, Record } from "@/models/Record";
-import { Surgery } from "@/models/Surgery";
 import { DownloadRecordsButton } from "@/components/records/DownloadRecordsButton";
-import dbConnect from "@/lib/dbConnect";
+import prisma from "@/lib/prisma";
 
 export default async function TeacherDashboardPage({
   searchParams,
@@ -23,34 +19,44 @@ export default async function TeacherDashboardPage({
     resident: string
   } > ;
 }) {
-    await dbConnect();
     const user = await getCurrentUser();
 
     if (!user) {
-        return (
-            <div className="flex flex-col items-center justify-center h-full">
-        <h1 className="text-2xl font-bold mb-4">Access Denied</h1>
-        <p>You must be logged in to view this page.</p>
-        </div>
-    );
+        return <p className="text-gray-500">Usuario no encontrado.</p>;
     }
-    const teacher = await getTeacherByUserID(user?._id.toString());
+    const residentId = (await searchParams).resident || undefined;
 
-    if (!teacher) {
-        return (
-            <div className="flex flex-col items-center justify-center h-full">
-                <h1 className="text-2xl font-bold mb-4">Access Denied</h1>
-                <p>You must be a teacher to view this page.</p>
-            </div>
-        );
-    }
-    const residents = await getTeacherResidents(teacher?._id.toString());
-    const residentId = (await searchParams)?.resident as string;
-    const defaultResidentId = residentId || residents[0]?._id.toString();
-
-    const records = await Record.find({ resident: defaultResidentId, deleted: false })
-                                .populate({ path: "surgery", model: Surgery, select: "name" })
-                                .lean<IRecord[]>();
+    const residents = await prisma.user.findMany({
+        where: {
+            profiles: {
+                some: {
+                    type: "RESIDENT",
+                    areaId: {
+                        in: user.profiles?.map(profile => profile.areaId) || []
+                    }
+                }
+            }
+        },
+        include: {
+            profiles: {
+                include: {
+                    area: true
+                }
+            }
+        }
+        });
+    
+    const records = await prisma.record.findMany({
+        where: {
+            respondentId: residentId,
+            deleted: false
+        },
+        include: {
+            surgery: true,
+            reviewer: true,
+            respondent: true
+        }
+    });
 
     if (!records || records.length === 0) {
         return (
@@ -74,7 +80,6 @@ export default async function TeacherDashboardPage({
 
     return (
         <div className="flex flex-col items-center justify-center h-full max-w-4xl mx-auto mb-20">
-            
             <Head
                 title="Dashboard"
                 description="Aquí puedes ver estadísticas y gráficos de los residentes que supervisas"

@@ -4,8 +4,7 @@ import { useState } from "react";
 import RecordCard from "@/components/cards/record-card";
 import { RecordsFilterInput, RecordsFilterSelect } from "@/components/filters/RecordsFilters";
 import { Head } from "../head/Head";
-import { format } from "date-fns";
-import { isIResident, isISurgery, isIUser } from "@/utils/validation";
+import { isISurgery } from "@/utils/validation";
 import Link from "next/link";
 
 import {
@@ -17,21 +16,18 @@ import {
   PaginationNext,
   PaginationEllipsis,
 } from "@/components/ui/pagination"
-
-
-interface RecordType {
-  _id: string;
-  surgery: { name: string };
-  resident: { user: { name: string } };
-  date: string | Date;
-  status: string;
-}
+import { RecordPopulated, RECORD_STATUS_LABELS } from "@/types/record";
 
 const PAGE_SIZE = 12;
 
-export default function TeacherRecordsClient({ records }: { records: RecordType[] }) {
+const statusLabels = {
+  ALL: "Todos",
+  ...RECORD_STATUS_LABELS,
+};
+
+export default function TeacherRecordsClient({ records }: { records: RecordPopulated[] }) {
   const [searchSurgery, setSearchSurgery] = useState("");
-  const [searchResident, setSearchResident] = useState("");
+  const [searchRespondent, setSearchRespondent] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -39,24 +35,14 @@ export default function TeacherRecordsClient({ records }: { records: RecordType[
     return <div className="leading-none text-center pt-10">No tienes registros todavía</div>;
   }
 
-  const statusLabels = {
-    all: "Todos",
-    pending: "Pendiente",
-    corrected: "Corregido",
-    // reviewed: "Revisado",
-    // canceled: "Cancelado",
-  };
-  const statusOptions = ["all", "pending", "corrected"]; //, "reviewed", "canceled"
-
   const filteredRecords = records.filter((r) => {
     const validSurgery = isISurgery(r.surgery) && typeof r.surgery.name === "string";
-    const validResident = isIResident(r.resident) && isIUser(r.resident.user) && typeof r.resident.user.name === "string";
-    if (validSurgery && validResident) {
+    const validRespondent = r.respondent && typeof r.respondent.name === "string";
+    if (validSurgery && validRespondent) {
       const matchesSearch = r.surgery.name.toLowerCase().includes(searchSurgery.toLowerCase());
-      const matchesResident = r.resident.user.name.toLowerCase().includes(searchResident.toLowerCase());
-      const matchesStatus = statusFilter === "all" || r.status === statusFilter
-        || (r.status === "reviewed" && statusFilter === "corrected") || !statusFilter;
-      return matchesSearch && matchesStatus && matchesResident;
+      const matchesRespondent = r.respondent.name.toLowerCase().includes(searchRespondent.toLowerCase());
+      const matchesStatus = statusFilter === "ALL" || statusFilter === "" || r.status === statusFilter;
+      return matchesSearch && matchesRespondent && matchesStatus;
     }
     return true;
   });
@@ -95,8 +81,8 @@ export default function TeacherRecordsClient({ records }: { records: RecordType[
               searchPlaceholder="Buscar por cirugía..."
             />
             <RecordsFilterInput
-              search={searchResident}
-              setSearch={setSearchResident}
+              search={searchRespondent}
+              setSearch={setSearchRespondent}
               searchPlaceholder="Buscar por residente..."
             />
           </div>,
@@ -105,7 +91,6 @@ export default function TeacherRecordsClient({ records }: { records: RecordType[
               statusFilter={statusFilter}
               setStatusFilter={setStatusFilter}
               statusLabels={statusLabels}
-              statusOptions={statusOptions}
             />
           </div>
         ]}
@@ -113,14 +98,9 @@ export default function TeacherRecordsClient({ records }: { records: RecordType[
       
       <div className="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:h-125 content-start">
         {pageRecords.map((r) => (
-          <Link key={r._id.toString()} href={`/teacher/records/${r._id}`}>
+          <Link key={r.id} href={`/teacher/records/${r.id}`}>
             <RecordCard
-              surgery={isISurgery(r.surgery) ? r.surgery.name : r.surgery.toString()}
-              date={format(new Date(r.date), "dd/MM/yy")}
-              time={format(new Date(r.date), "HH:mm")}
-              counterpartRole="Residente"
-              counterpart={isIResident(r.resident) && isIUser(r.resident.user) ? (r.resident.user.name || "") : r.resident.toString()}
-              dot={r.status === "pending"}
+              record={r}
             />
           </Link>
         ))}

@@ -1,20 +1,21 @@
 'use server'
 
-import { Area } from "@/models/Area"
-import dbConnect from "@/lib/dbConnect"
+import prisma from "@/lib/prisma"
+
+
 
 export async function updateArea(formData: FormData): Promise<void> {
     const id = formData.get('areaId') as string
     const name = formData.get('name') as string
     const description = formData.get('description') as string
-    await dbConnect()
 
-    await Area.findByIdAndUpdate(
-        id,
-        {
+    await prisma.area.update({
+        where: { id },
+        data: {
             name,
-            description,
-        })
+            description
+        }
+    })
 
     return
 }
