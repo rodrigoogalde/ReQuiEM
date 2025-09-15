@@ -1,8 +1,8 @@
 import NextAuth from "next-auth"
 import { PrismaAdapter } from '@auth/prisma-adapter'
-import prisma from '@/lib/prisma'
-import { emailService } from "@/lib/email/email.service"
-import { EmailTypesEnum } from "@/lib/email/types/email-types.enum"
+import prisma from '@/src/lib/prisma'
+import { emailService } from "@/src/lib/email/email.service"
+import { EmailTypesEnum } from "@/src/lib/email/types/email-types.enum"
 import GoogleProvider from "next-auth/providers/google";
 import MicrosoftEntraID from "@auth/core/providers/microsoft-entra-id";
 

@@ -1,7 +1,7 @@
 'use server'
 
-import { Prisma } from "@/generated/prisma";
-import prisma from "@/lib/prisma";
+import { Prisma } from "@/src/generated/prisma";
+import prisma from "@/src/lib/prisma";
 
 type RecordPopulated = Prisma.RecordGetPayload<{
     include: {

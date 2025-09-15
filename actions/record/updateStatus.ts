@@ -1,7 +1,7 @@
 'use server'
 
-import { RecordStatus } from "@/generated/prisma";
-import prisma from "@/lib/prisma";
+import { RecordStatus } from "@/src/generated/prisma";
+import prisma from "@/src/lib/prisma";
 
 
 

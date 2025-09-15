@@ -1,7 +1,7 @@
 'use server'
 
-import { User, Prisma } from '@/generated/prisma'
-import prisma from '@/lib/prisma'
+import { User, Prisma } from '@/src/generated/prisma'
+import prisma from '@/src/lib/prisma'
 import { BaseCRUD } from '../base'
 
 type UserCreateInput = Prisma.UserCreateInput

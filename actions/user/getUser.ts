@@ -1,8 +1,8 @@
 'use server'
 
 import { auth } from "@/auth"
-import prisma from "@/lib/prisma";
-import { UserWithProfiles } from "@/types/user";
+import prisma from "@/src/lib/prisma";
+import { UserWithProfiles } from "@/src/types/user";
 
 export async function getCurrentUser() : Promise<null | UserWithProfiles> {
     const session = await auth()

@@ -1,7 +1,7 @@
 'use server'
 
-import type { Profile } from "@/generated/prisma"
-import prisma from "@/lib/prisma"
+import type { Profile } from "@/src/generated/prisma"
+import prisma from "@/src/lib/prisma"
 
 export async function deleteProfile(profileId: string): Promise<Profile | null> {
     await prisma.profile.delete({

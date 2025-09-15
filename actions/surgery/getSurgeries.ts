@@ -1,7 +1,7 @@
 'use server'
 
-import prisma from "@/lib/prisma"
-import type { Prisma } from "@/generated/prisma";
+import prisma from "@/src/lib/prisma"
+import type { Prisma } from "@/src/generated/prisma";
 
 type SurgeryWithArea = Prisma.SurgeryGetPayload<{ include: { area: true } }>;
 

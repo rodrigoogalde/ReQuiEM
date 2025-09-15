@@ -1,7 +1,7 @@
 'use server'
 
 import { getCurrentUser } from "@/actions/user/getUser"
-import prisma from "@/lib/prisma"
+import prisma from "@/src/lib/prisma"
 
 export async function getArea() {
 

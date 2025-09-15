@@ -1,7 +1,7 @@
 'use server'
 
-import prisma from "@/lib/prisma"
-import type { Area } from "@/generated/prisma"
+import prisma from "@/src/lib/prisma"
+import type { Area } from "@/src/generated/prisma"
 
 export async function getAllAreas(): Promise<Area[]> {
   const areas = await prisma.area.findMany({})

@@ -1,9 +1,9 @@
 "use server";
 
-import { emailService } from "@/lib/email/email.service";
-import prisma from "@/lib/prisma";
+import { emailService } from "@/src/lib/email/email.service";
+import prisma from "@/src/lib/prisma";
 import { getCurrentUser } from "../user/getUser";
-import { RecordStatus } from "@/generated/prisma";
+import { RecordStatus } from "@/src/generated/prisma";
 
 export async function reviewRecord(formData: FormData) {
   const user = await getCurrentUser();

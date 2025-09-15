@@ -1,7 +1,7 @@
 'use server'
 
-import { Profile, ProfileType, Prisma } from '@/generated/prisma'
-import prisma from '@/lib/prisma'
+import { Profile, ProfileType, Prisma } from '@/src/generated/prisma'
+import prisma from '@/src/lib/prisma'
 import { BaseCRUD } from '../base'
 
 // Type definitions for Profile CRUD operations

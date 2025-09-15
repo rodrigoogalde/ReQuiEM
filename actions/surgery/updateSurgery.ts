@@ -1,7 +1,7 @@
 'use server'
 
-import type { Surgery } from "@/generated/prisma"
-import prisma from "@/lib/prisma"
+import type { Surgery } from "@/src/generated/prisma"
+import prisma from "@/src/lib/prisma"
 
 export async function updateSurgery(formData: FormData): Promise<Surgery> {
 

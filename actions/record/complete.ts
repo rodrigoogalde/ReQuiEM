@@ -1,9 +1,9 @@
 "use server";
 
 
-import { emailService } from "@/lib/email/email.service";
-import prisma from "@/lib/prisma";
-import { RecordStatus } from "@/generated/prisma";
+import { emailService } from "@/src/lib/email/email.service";
+import prisma from "@/src/lib/prisma";
+import { RecordStatus } from "@/src/generated/prisma";
 
 export async function completeRecord(formData: FormData) {
   const recordId = formData.get("recordId");

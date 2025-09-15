@@ -2,8 +2,8 @@
 
 
 import { getCurrentUser } from '@/actions/user/getUser'
-import prisma from '@/lib/prisma'
-import type { RecordPopulated } from '@/types/record'
+import prisma from '@/src/lib/prisma'
+import type { RecordPopulated } from '@/src/types/record'
 
 /**
  * Obtiene los registros de un residente por su ID.

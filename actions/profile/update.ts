@@ -1,7 +1,7 @@
 'use server'
 
-import { ProfileType, type Profile } from "@/generated/prisma"
-import prisma from "@/lib/prisma"
+import { ProfileType, type Profile } from "@/src/generated/prisma"
+import prisma from "@/src/lib/prisma"
 
 export async function updateProfile(formData: FormData): Promise<Profile> {
 

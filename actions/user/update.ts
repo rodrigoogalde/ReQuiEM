@@ -1,7 +1,7 @@
 'use server'
 
-import type { User } from "@/generated/prisma"
-import prisma from "@/lib/prisma"
+import type { User } from "@/src/generated/prisma"
+import prisma from "@/src/lib/prisma"
 
 // 2) Server Action para crear un usuario
 export async function updateUser(formData: FormData) : Promise<User> {
