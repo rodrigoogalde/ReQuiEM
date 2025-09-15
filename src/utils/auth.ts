@@ -8,6 +8,7 @@ import MicrosoftEntraID from "@auth/core/providers/microsoft-entra-id";
 
 export const { signIn, signOut, auth, handlers } = NextAuth({
   adapter: PrismaAdapter(prisma),
+  trustHost: true,
   providers: [
       GoogleProvider({
         clientId:     process.env.AUTH_GOOGLE_ID!,       // tu ENV para Google

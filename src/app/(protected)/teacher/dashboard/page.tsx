@@ -6,7 +6,7 @@ import { RecordsCompleted } from "@/src/components/charts/RecordsCompletedByResi
 import { TotalTypesOfSurgeryForResident } from "@/src/components/charts/TotalTipesOfSurgeryForResident";
 import { Head } from "@/src/components/head/Head";
 import { Suspense } from "react";
-import Loading from "@/app/loading";
+import Loading from "@/src/app/loading";
 import StepsCompletedInTime from "@/src/components/charts/StepsCompletedInTime";
 import ScaleSummary from "@/src/components/charts/ScaleSummary";
 import { DownloadRecordsButton } from "@/src/components/records/DownloadRecordsButton";

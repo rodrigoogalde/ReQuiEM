@@ -3,7 +3,7 @@
 import { getSurgeries } from "@/src/actions/surgery/getSurgeries"
 import RecordForm from "../recordForm"
 import { Suspense } from "react"
-import Loading from "@/app/loading"
+import Loading from "@/src/app/loading"
 import { getCurrentUser } from "@/src/actions/user/getUser"
 import prisma from "@/src/lib/prisma"
 

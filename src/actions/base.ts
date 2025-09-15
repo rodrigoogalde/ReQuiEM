@@ -1,6 +1,7 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 'use server'
 
-import prisma from '@/src/lib/prisma'
 
 export interface BaseFilter {
   [key: string]: any
@@ -318,7 +319,8 @@ export class BaseCRUD<TModel, TCreateInput, TUpdateInput, TWhereInput = any> {
       const count = await this.count(whereConditions)
       return count > 0
     } catch (error) {
-      return false
+      console.error(`Error checking existence of ${this.modelName}:`, error)
+      throw new CRUDError(`Error checking existence of ${this.modelName}`, 500)
     }
   }
 }

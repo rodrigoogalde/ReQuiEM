@@ -9,7 +9,7 @@ WORKDIR /app
 
 # Install dependencies based on the preferred package manager
 COPY package.json package-lock.json* ./
-RUN npm ci --only=production
+RUN npm ci
 
 # Rebuild the source code only when needed
 FROM base AS builder
@@ -19,6 +19,12 @@ COPY . .
 
 # Generate Prisma client
 RUN npx prisma generate
+
+# Set build-time environment variables to prevent build failures
+ENV SENDGRID_API_KEY=dummy-key-for-build
+ENV AUTH_SECRET=dummy-secret-for-build
+ENV DATABASE_URL=postgresql://dummy:dummy@dummy:5432/dummy
+ENV NEXTAUTH_URL=http://localhost:3000
 
 # Build the application
 RUN npm run build
