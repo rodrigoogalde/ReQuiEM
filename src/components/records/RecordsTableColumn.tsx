@@ -2,7 +2,7 @@
  
 import { ColumnDef } from "@tanstack/react-table"
 import { ArrowUpDown } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/src/components/ui/button"
 import { Delete } from "../tables/Delete"
 import { deleteRecord } from "@/src/actions/record/delete"
 

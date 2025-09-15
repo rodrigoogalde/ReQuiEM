@@ -8,15 +8,15 @@ import {
   CardTitle,
   CardDescription,
   CardContent,
-} from "@/components/ui/card";
+} from "@/src/components/ui/card";
 import {
   Select,
   SelectTrigger,
   SelectValue,
   SelectContent,
   SelectItem,
-} from "@/components/ui/select";
-import { ChartContainer, ChartConfig } from "@/components/ui/chart";
+} from "@/src/components/ui/select";
+import { ChartContainer, ChartConfig } from "@/src/components/ui/chart";
 import {
   BarChart,
   Bar,
@@ -24,7 +24,7 @@ import {
   CartesianGrid,
   LabelList,
 } from "recharts";
-import { ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
+import { ChartTooltip, ChartTooltipContent } from "@/src/components/ui/chart";
 import { parseISO } from "date-fns";
 
 type Period = "weekly" | "monthly" | "yearly";

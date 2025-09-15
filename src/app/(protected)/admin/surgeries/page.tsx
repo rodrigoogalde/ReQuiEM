@@ -7,14 +7,14 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-  } from "@/components/ui/table"
+  } from "@/src/components/ui/table"
 import { getSurgeries } from "@/src/actions/surgery/getSurgeries";
 import { deleteSurgery } from "@/src/actions/surgery/deleteSurgery";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/src/components/ui/button";
 import Link from "next/link";
 import { Edit } from "lucide-react";
-import { Head } from "@/components/head/Head";
-import { Delete } from "@/components/tables/Delete";
+import { Head } from "@/src/components/head/Head";
+import { Delete } from "@/src/components/tables/Delete";
   
 export default async function Page() {
     const surgeries = (await getSurgeries()).sort((a, b) => a.name.localeCompare(b.name));

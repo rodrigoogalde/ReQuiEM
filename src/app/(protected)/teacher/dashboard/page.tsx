@@ -2,14 +2,14 @@
 
 import { getCurrentUser } from "@/src/actions/user/getUser";
 import ResidentSelect from "./residentSelect";
-import { RecordsCompleted } from "@/components/charts/RecordsCompletedByResident";
-import { TotalTypesOfSurgeryForResident } from "@/components/charts/TotalTipesOfSurgeryForResident";
-import { Head } from "@/components/head/Head";
+import { RecordsCompleted } from "@/src/components/charts/RecordsCompletedByResident";
+import { TotalTypesOfSurgeryForResident } from "@/src/components/charts/TotalTipesOfSurgeryForResident";
+import { Head } from "@/src/components/head/Head";
 import { Suspense } from "react";
 import Loading from "@/app/loading";
-import StepsCompletedInTime from "@/components/charts/StepsCompletedInTime";
-import ScaleSummary from "@/components/charts/ScaleSummary";
-import { DownloadRecordsButton } from "@/components/records/DownloadRecordsButton";
+import StepsCompletedInTime from "@/src/components/charts/StepsCompletedInTime";
+import ScaleSummary from "@/src/components/charts/ScaleSummary";
+import { DownloadRecordsButton } from "@/src/components/records/DownloadRecordsButton";
 import prisma from "@/src/lib/prisma";
 
 export default async function TeacherDashboardPage({

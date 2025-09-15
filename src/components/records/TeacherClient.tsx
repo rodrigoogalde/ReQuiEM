@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import RecordCard from "@/components/cards/record-card";
-import { RecordsFilterInput, RecordsFilterSelect } from "@/components/filters/RecordsFilters";
+import RecordCard from "@/src/components/cards/record-card";
+import { RecordsFilterInput, RecordsFilterSelect } from "@/src/components/filters/RecordsFilters";
 import { Head } from "../head/Head";
 import { isISurgery } from "@/src/utils/validation";
 import Link from "next/link";
@@ -15,7 +15,7 @@ import {
   PaginationPrevious,
   PaginationNext,
   PaginationEllipsis,
-} from "@/components/ui/pagination"
+} from "@/src/components/ui/pagination"
 import { RecordPopulated, RECORD_STATUS_LABELS } from "@/src/types/record";
 
 const PAGE_SIZE = 12;

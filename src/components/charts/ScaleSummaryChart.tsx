@@ -8,14 +8,14 @@ import {
   CardTitle,
   CardDescription,
   CardContent,
-} from "@/components/ui/card";
+} from "@/src/components/ui/card";
 import {
   Select,
   SelectTrigger,
   SelectValue,
   SelectContent,
   SelectItem,
-} from "@/components/ui/select";
+} from "@/src/components/ui/select";
 import { ScrollArea, ScrollBar } from "../ui/scroll-area";
 
 export default function ScaleSummaryChart({

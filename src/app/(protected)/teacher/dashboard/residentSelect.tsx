@@ -1,8 +1,8 @@
-// @/components/teacher/TeacherDashboardClient.tsx
+// @/src/components/teacher/TeacherDashboardClient.tsx
 "use client";
 
 import { useState, useEffect } from "react";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/src/components/ui/select";
 import { useSearchParams, useRouter } from 'next/navigation'
 import type { User } from "@/src/generated/prisma";
 

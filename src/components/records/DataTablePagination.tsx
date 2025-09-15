@@ -1,4 +1,4 @@
-import { PaginationEllipsis, PaginationItem, PaginationLink } from "@/components/ui/pagination";
+import { PaginationEllipsis, PaginationItem, PaginationLink } from "@/src/components/ui/pagination";
 import { JSX } from "react";
 
 export const generatePaginationLinks = (

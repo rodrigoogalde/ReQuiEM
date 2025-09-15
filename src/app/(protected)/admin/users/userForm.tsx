@@ -4,7 +4,7 @@ import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { useRouter } from 'next/navigation'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/src/components/ui/button'
 import {
   Form,
   FormControl,
@@ -12,14 +12,14 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form'
-import { Input } from '@/components/ui/input'
+} from '@/src/components/ui/form'
+import { Input } from '@/src/components/ui/input'
 import { toast } from 'sonner'
 import type { Prisma, Profile } from '@/src/generated/prisma'
-import { MultiSelect } from '@/components/ui/multi-select'
+import { MultiSelect } from '@/src/components/ui/multi-select'
 import { updateUser } from '@/src/actions/user/update'
 import { createUser } from '@/src/actions/user/create'
-import { Checkbox } from '@/components/ui/checkbox'
+import { Checkbox } from '@/src/components/ui/checkbox'
 
 export type UserWithProfiles = Prisma.UserGetPayload<{ include: { profiles: true } }>;
 

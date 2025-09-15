@@ -9,14 +9,14 @@ import {
 } from "lucide-react";
 
 import { cn } from "@/src/lib/utils";
-import { Separator } from "@/components/ui/separator";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/src/components/ui/separator";
+import { Button } from "@/src/components/ui/button";
+import { Badge } from "@/src/components/ui/badge";
 import {
 	Popover,
 	PopoverContent,
 	PopoverTrigger,
-} from "@/components/ui/popover";
+} from "@/src/components/ui/popover";
 import {
 	Command,
 	CommandEmpty,
@@ -25,7 +25,7 @@ import {
 	CommandItem,
 	CommandList,
 	CommandSeparator,
-} from "@/components/ui/command";
+} from "@/src/components/ui/command";
 
 /**
  * Animation types and configurations

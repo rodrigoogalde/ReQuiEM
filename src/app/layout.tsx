@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "@/components/ui/sonner";
-import ErrorBoundary from "@/components/error/ErrorBoundary";
+import { Toaster } from "@/src/components/ui/sonner";
+import ErrorBoundary from "@/src/components/error/ErrorBoundary";
 import Script from "next/script";
-import { ThemeProvider } from "@/components/ui/theme-provider"
-import { AppSidebar } from "@/components/sidebar/app-sidebar"
+import { ThemeProvider } from "@/src/components/ui/theme-provider"
+import { AppSidebar } from "@/src/components/sidebar/app-sidebar"
 import { getCurrentUser } from "@/src/actions/user/getUser";
 
 const geistSans = Geist({

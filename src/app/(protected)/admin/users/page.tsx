@@ -7,13 +7,13 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
+} from "@/src/components/ui/table";
 import prisma from "@/src/lib/prisma";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/src/components/ui/button";
 import Link from "next/link";
 import { Edit } from "lucide-react";
-import { Head } from "@/components/head/Head";
-import { Delete } from "@/components/tables/Delete";
+import { Head } from "@/src/components/head/Head";
+import { Delete } from "@/src/components/tables/Delete";
 import { deleteUser } from "@/src/actions/user/delete";
 
 export default async function Page() {

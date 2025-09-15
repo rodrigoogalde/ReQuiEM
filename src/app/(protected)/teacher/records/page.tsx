@@ -1,7 +1,7 @@
 "use server";
 
 import { getRecordsByCurrentUser } from "@/src/actions/record/getByUser";
-import TeacherRecordsClient from "@/components/records/TeacherClient";
+import TeacherRecordsClient from "@/src/components/records/TeacherClient";
 
 export default async function RecordsPage() {
   const records = await getRecordsByCurrentUser("teacher");

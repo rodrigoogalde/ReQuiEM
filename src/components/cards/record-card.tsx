@@ -4,7 +4,7 @@ import {
     CardDescription,
     CardHeader,
     CardTitle
-  } from "@/components/ui/card";
+  } from "@/src/components/ui/card";
 import { RecordPopulated } from "@/src/types/record";
 import { format } from "date-fns";
 

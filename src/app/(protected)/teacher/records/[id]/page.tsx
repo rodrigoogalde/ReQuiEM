@@ -1,5 +1,5 @@
 import { getRecordByID } from "@/src/actions/record/getByID";
-import PastRecord from "@/components/records/PastRecord";
+import PastRecord from "@/src/components/records/PastRecord";
 import { getCurrentUser } from "@/src/actions/user/getUser";
 
 export default async function Page(props: {params: Promise<{id: string}>}) {

@@ -1,6 +1,6 @@
 'use server'
 
-import { auth } from "@/auth"
+import { auth } from "@/src/utils/auth"
 import prisma from "@/src/lib/prisma";
 import { UserWithProfiles } from "@/src/types/user";
 

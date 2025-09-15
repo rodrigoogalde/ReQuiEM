@@ -11,7 +11,7 @@ import {
 
 import {
   StrAvatar,
-} from "@/components/ui/avatar"
+} from "@/src/components/ui/avatar"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,13 +20,13 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from "@/src/components/ui/dropdown-menu"
 import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "@/components/ui/sidebar"
+} from "@/src/components/ui/sidebar"
 import { useTheme } from "next-themes"
 import { User } from "@/src/generated/prisma"
 import Link from "next/link"

@@ -1,4 +1,4 @@
-import { Head } from "@/components/head/Head";
+import { Head } from "@/src/components/head/Head";
 import { ContactForm } from "./contactForm";
 
 export default async function Contact() {

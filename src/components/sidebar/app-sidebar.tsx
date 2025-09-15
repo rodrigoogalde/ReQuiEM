@@ -6,8 +6,8 @@ import {
 } from "lucide-react"
 
 import { NavHead } from "./nav-head"
-import { NavMain } from "@/components/sidebar/nav-main"
-import { NavUser } from "@/components/sidebar/nav-user"
+import { NavMain } from "@/src/components/sidebar/nav-main"
+import { NavUser } from "@/src/components/sidebar/nav-user"
 import {
   Sidebar,
   SidebarContent,
@@ -16,7 +16,7 @@ import {
   SidebarInset,
   SidebarTrigger,
   SidebarProvider
-} from "@/components/ui/sidebar"
+} from "@/src/components/ui/sidebar"
 import { NavFooter } from "./nav-footer"
 import { useRouter } from "next/navigation";
 import { Button } from "../ui/button"

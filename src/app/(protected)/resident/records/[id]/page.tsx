@@ -1,6 +1,6 @@
 
 import { updateStatus } from "@/src/actions/record/updateStatus";
-import PastRecord from "@/components/records/PastRecord";
+import PastRecord from "@/src/components/records/PastRecord";
 import { RecordStatus } from "@/src/generated/prisma";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/src/actions/user/getUser";

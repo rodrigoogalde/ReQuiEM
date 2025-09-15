@@ -1,6 +1,6 @@
 "use server";
 
-import { signIn } from "@/auth"; // Ensure correct import
+import { signIn } from "@/src/utils/auth"; // Ensure correct import
 
 interface LoginWithGoogleProps {
     redirectTo: string | null

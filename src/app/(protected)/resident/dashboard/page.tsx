@@ -1,10 +1,10 @@
 
-import { RecordsCompleted } from "@/components/charts/RecordsCompletedByResident";
-import ScaleSummary from "@/components/charts/ScaleSummary";
-import { TotalTypesOfSurgeryForResident } from "@/components/charts/TotalTipesOfSurgeryForResident";
-import { DownloadRecordsButton } from "@/components/records/DownloadRecordsButton";
-import StepsCompletedInTime from "@/components/charts/StepsCompletedInTime";
-import { Head } from "@/components/head/Head";
+import { RecordsCompleted } from "@/src/components/charts/RecordsCompletedByResident";
+import ScaleSummary from "@/src/components/charts/ScaleSummary";
+import { TotalTypesOfSurgeryForResident } from "@/src/components/charts/TotalTipesOfSurgeryForResident";
+import { DownloadRecordsButton } from "@/src/components/records/DownloadRecordsButton";
+import StepsCompletedInTime from "@/src/components/charts/StepsCompletedInTime";
+import { Head } from "@/src/components/head/Head";
 import { getCurrentUser } from "@/src/actions/user/getUser";
 import prisma from "@/src/lib/prisma";
 

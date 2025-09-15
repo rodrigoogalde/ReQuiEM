@@ -1,5 +1,5 @@
-import { Input } from "@/components/ui/input";
-import { Select, SelectTrigger, SelectContent, SelectItem } from "@/components/ui/select";
+import { Input } from "@/src/components/ui/input";
+import { Select, SelectTrigger, SelectContent, SelectItem } from "@/src/components/ui/select";
 
 export function RecordsFilterInput({ search, setSearch, searchPlaceholder } : 
   { search: string; setSearch: (v: string) => void; searchPlaceholder: string; }) {

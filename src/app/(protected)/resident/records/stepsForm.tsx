@@ -5,8 +5,8 @@ import { useForm, useFieldArray } from "react-hook-form"
 import { z } from "zod"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
-import { Button } from "@/components/ui/button"
-import { Checkbox } from "@/components/ui/checkbox"
+import { Button } from "@/src/components/ui/button"
+import { Checkbox } from "@/src/components/ui/checkbox"
 import {
   Form,
   FormControl,
@@ -15,9 +15,9 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form"
-import { Slider } from "@/components/ui/slider"
-import { Textarea } from "@/components/ui/textarea"
+} from "@/src/components/ui/form"
+import { Slider } from "@/src/components/ui/slider"
+import { Textarea } from "@/src/components/ui/textarea"
 import type { RecordPopulated } from "@/src/types/record"
 import { completeRecord } from '@/src/actions/record/complete'
 

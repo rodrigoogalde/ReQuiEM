@@ -1,8 +1,8 @@
 
-import { Head } from "@/components/head/Head";
+import { Head } from "@/src/components/head/Head";
 import { getAllRecords } from "@/src/actions/record/getAll";
-import { DataTable } from "@/components/records/RecordsDataTable";
-import { columns } from "@/components/records/RecordsTableColumn";
+import { DataTable } from "@/src/components/records/RecordsDataTable";
+import { columns } from "@/src/components/records/RecordsTableColumn";
 
 export default async function Page() {
   const records = await getAllRecords();

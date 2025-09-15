@@ -1,5 +1,5 @@
-import { StrAvatar } from "@/components/ui/avatar"
-import { Label } from "@/components/ui/label"
+import { StrAvatar } from "@/src/components/ui/avatar"
+import { Label } from "@/src/components/ui/label"
 import type { UserWithProfiles } from "@/src/types/user"
 import { PROFILE_TYPE_LABELS } from "@/src/types/profile"
 

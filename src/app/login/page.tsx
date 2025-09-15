@@ -1,7 +1,7 @@
 import React, { Suspense } from 'react';
 import { LoginForm } from './loginForm';
 import Loading from '../loading';
-import { auth } from '@/auth';
+import { auth } from '@/src/utils/auth';
 
 export default async function Page() {
   const session = await auth()

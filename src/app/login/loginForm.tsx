@@ -3,14 +3,14 @@
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { cn } from "@/src/lib/utils";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/src/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "@/src/components/ui/card";
 import { loginWithGoogle, loginWithMicrosoft } from "@/src/actions/auth/login";
 
 export function LoginForm({

@@ -3,7 +3,7 @@
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/src/components/ui/button"
 import {
   Form,
   FormControl,
@@ -11,10 +11,10 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form"
-import { Input } from "@/components/ui/input"
+} from "@/src/components/ui/form"
+import { Input } from "@/src/components/ui/input"
 import { toast } from "sonner"
-import { Textarea } from "@/components/ui/textarea"
+import { Textarea } from "@/src/components/ui/textarea"
 
 export const ContactFormSchema = z.object({
     name: z.string().min(1, { message: "El nombre es requerido" }),

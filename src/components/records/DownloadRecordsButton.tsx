@@ -2,7 +2,7 @@
 
 import { saveAs } from "file-saver";
 import ExcelJS from "exceljs";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/src/components/ui/button";
 import { DownloadRecords } from "./DownloadRecords";
 import { Download } from "lucide-react";
 

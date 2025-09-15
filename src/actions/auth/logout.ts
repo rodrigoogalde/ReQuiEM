@@ -1,6 +1,6 @@
 'use server'
 
-import { signOut } from "@/auth"; // Ensure correct import
+import { signOut } from "@/src/utils/auth"; // Ensure correct import
 import { redirect } from "next/navigation";
 
 export async function logout() {

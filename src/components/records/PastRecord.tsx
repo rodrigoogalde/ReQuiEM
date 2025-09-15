@@ -1,17 +1,17 @@
 "use client";
 
-import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader } from "@/src/components/ui/card";
 import { ScrollArea, ScrollBar } from "../ui/scroll-area";
-import { Table, TableBody, TableCell, TableHeader, TableHead, TableRow } from "@/components/ui/table";
+import { Table, TableBody, TableCell, TableHeader, TableHead, TableRow } from "@/src/components/ui/table";
 import { Head } from "../head/Head";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/src/components/ui/badge";
 import { sumaryScalesList } from "@/app/(protected)/teacher/records/reviewForm";
 import React from "react";
 import { format } from "date-fns"
 import { es } from "date-fns/locale"
 import { Tooltip, TooltipTrigger, TooltipContent } from "../ui/tooltip";
 import { scoreList } from "@/app/(protected)/teacher/records/reviewForm";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/src/components/ui/button";
 import { NotebookPen } from "lucide-react";
 import Link from "next/link";
 import { Delete } from "../tables/Delete";

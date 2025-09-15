@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import RecordCard from "@/components/cards/record-card";
-import { RecordsFilterInput, RecordsFilterSelect } from "@/components/filters/RecordsFilters";
+import RecordCard from "@/src/components/cards/record-card";
+import { RecordsFilterInput, RecordsFilterSelect } from "@/src/components/filters/RecordsFilters";
 import { Head } from "../head/Head";
 import { isISurgery } from "@/src/utils/validation";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/src/components/ui/button";
 import { PlusIcon } from "lucide-react";
 import Link from "next/link";
 
@@ -17,7 +17,7 @@ import {
   PaginationPrevious,
   PaginationNext,
   PaginationEllipsis,
-} from "@/components/ui/pagination";
+} from "@/src/components/ui/pagination";
 import { RECORD_STATUS_LABELS, type RecordPopulated } from "@/src/types/record";
 
 

@@ -1,10 +1,10 @@
 'use client'
 
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/src/components/ui/table";
 import { useRouter } from "next/navigation"
-import { StrAvatar } from "@/components/ui/avatar";
+import { StrAvatar } from "@/src/components/ui/avatar";
 import { isTailwindColor } from "@/src/utils/colors";
-import { Head } from "@/components/head/Head";
+import { Head } from "@/src/components/head/Head";
 import type { AreaPopulated } from "@/src/types/area";
 
 export default function Area({areas} : {areas: AreaPopulated[]}) {
