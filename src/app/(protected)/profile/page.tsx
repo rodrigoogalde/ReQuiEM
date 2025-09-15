@@ -1,9 +1,9 @@
-import { getCurrentUser } from "@/actions/user/getUser";
+import { getCurrentUser } from "@/src/actions/user/getUser";
 import Profile from "./Profile";
 import { redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { logout } from "@/actions/auth/logout"
+import { logout } from "@/src/actions/auth/logout"
 
 export default async function ProfilePage() {
   const user = await getCurrentUser()

@@ -1,6 +1,6 @@
-import { getRecordByID } from "@/actions/record/getByID";
+import { getRecordByID } from "@/src/actions/record/getByID";
 import PastRecord from "@/components/records/PastRecord";
-import { getCurrentUser } from "@/actions/user/getUser";
+import { getCurrentUser } from "@/src/actions/user/getUser";
 
 export default async function Page(props: {params: Promise<{id: string}>}) {
   const { id } = await props.params;

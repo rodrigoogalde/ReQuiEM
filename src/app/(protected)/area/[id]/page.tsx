@@ -1,4 +1,4 @@
-import { getUser } from "@/actions/user/getUser";
+import { getUser } from "@/src/actions/user/getUser";
 import Profile from "../../profile/Profile";
 import { redirect } from "next/navigation";
 

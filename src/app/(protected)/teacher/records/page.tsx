@@ -1,6 +1,6 @@
 "use server";
 
-import { getRecordsByCurrentUser } from "@/actions/record/getByUser";
+import { getRecordsByCurrentUser } from "@/src/actions/record/getByUser";
 import TeacherRecordsClient from "@/components/records/TeacherClient";
 
 export default async function RecordsPage() {

@@ -1,7 +1,7 @@
 'use server'
 
 import Area from "./Area"
-import { getArea } from "@/actions/area/getByUser"
+import { getArea } from "@/src/actions/area/getByUser"
 import { redirect } from "next/navigation"
 
 export default async function AreaPage() {

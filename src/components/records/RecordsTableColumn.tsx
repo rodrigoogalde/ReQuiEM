@@ -4,7 +4,7 @@ import { ColumnDef } from "@tanstack/react-table"
 import { ArrowUpDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Delete } from "../tables/Delete"
-import { deleteRecord } from "@/actions/record/delete"
+import { deleteRecord } from "@/src/actions/record/delete"
 
 export type Record = {
   id: string;

@@ -1,7 +1,7 @@
 
-import { getSurgery } from "@/actions/surgery/getSugery";
+import { getSurgery } from "@/src/actions/surgery/getSugery";
 import { SurgeryForm } from "../../surgeryForm";
-import { getAllAreas } from "@/actions/area/getAll";
+import { getAllAreas } from "@/src/actions/area/getAll";
 
 export default async function Page(props: {params: Promise<{id: string}>}) {
     const params = await props.params;

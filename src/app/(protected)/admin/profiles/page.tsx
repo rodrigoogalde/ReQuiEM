@@ -15,7 +15,7 @@ import { Edit } from "lucide-react";
 import { Head } from "@/components/head/Head";
 import { Delete } from "@/components/tables/Delete";
 import { PROFILE_TYPE_LABELS } from "@/src/types/profile";
-import { deleteProfile } from "@/actions/profile/delete";
+import { deleteProfile } from "@/src/actions/profile/delete";
 
 export default async function Page() {
   const profiles = await prisma.profile.findMany({ include: { area: true } });

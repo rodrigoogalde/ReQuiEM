@@ -5,7 +5,7 @@ import { TotalTypesOfSurgeryForResident } from "@/components/charts/TotalTipesOf
 import { DownloadRecordsButton } from "@/components/records/DownloadRecordsButton";
 import StepsCompletedInTime from "@/components/charts/StepsCompletedInTime";
 import { Head } from "@/components/head/Head";
-import { getCurrentUser } from "@/actions/user/getUser";
+import { getCurrentUser } from "@/src/actions/user/getUser";
 import prisma from "@/src/lib/prisma";
 
 export default async function DashboardPage() {

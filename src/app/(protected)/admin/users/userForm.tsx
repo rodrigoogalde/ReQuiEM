@@ -17,8 +17,8 @@ import { Input } from '@/components/ui/input'
 import { toast } from 'sonner'
 import type { Prisma, Profile } from '@/src/generated/prisma'
 import { MultiSelect } from '@/components/ui/multi-select'
-import { updateUser } from '@/actions/user/update'
-import { createUser } from '@/actions/user/create'
+import { updateUser } from '@/src/actions/user/update'
+import { createUser } from '@/src/actions/user/create'
 import { Checkbox } from '@/components/ui/checkbox'
 
 export type UserWithProfiles = Prisma.UserGetPayload<{ include: { profiles: true } }>;

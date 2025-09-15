@@ -1,5 +1,5 @@
 
-import { getAllAreas } from "@/actions/area/getAll";
+import { getAllAreas } from "@/src/actions/area/getAll";
 import { SurgeryForm } from "../surgeryForm";
 
 export default async function NewSurgeryPage() {

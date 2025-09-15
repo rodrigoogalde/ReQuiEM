@@ -22,12 +22,12 @@ import {
   } from "@/components/ui/select"
   
 import { Input } from "@/components/ui/input"
-import { createSurgery } from "@/actions/surgery/createSurgery"
+import { createSurgery } from "@/src/actions/surgery/createSurgery"
 import { toast } from "sonner"
 import { PlusIcon, Trash2Icon } from "lucide-react"
 import type { Surgery, Area } from "@/src/generated/prisma"
 import { useRouter } from "next/navigation"
-import { updateSurgery } from "@/actions/surgery/updateSurgery"
+import { updateSurgery } from "@/src/actions/surgery/updateSurgery"
 import { Textarea } from "@/components/ui/textarea"
 import { OSAT } from "@/src/types/surgery"
 

@@ -1,6 +1,6 @@
 'use server'
 
-import { getCurrentUser } from "@/actions/user/getUser";
+import { getCurrentUser } from "@/src/actions/user/getUser";
 import ResidentSelect from "./residentSelect";
 import { RecordsCompleted } from "@/components/charts/RecordsCompletedByResident";
 import { TotalTypesOfSurgeryForResident } from "@/components/charts/TotalTipesOfSurgeryForResident";

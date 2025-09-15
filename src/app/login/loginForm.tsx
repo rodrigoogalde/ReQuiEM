@@ -11,7 +11,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { loginWithGoogle, loginWithMicrosoft } from "@/actions/auth/login";
+import { loginWithGoogle, loginWithMicrosoft } from "@/src/actions/auth/login";
 
 export function LoginForm({
   className,

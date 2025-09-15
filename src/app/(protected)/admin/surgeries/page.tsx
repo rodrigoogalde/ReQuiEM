@@ -8,8 +8,8 @@ import {
     TableHeader,
     TableRow,
   } from "@/components/ui/table"
-import { getSurgeries } from "@/actions/surgery/getSurgeries";
-import { deleteSurgery } from "@/actions/surgery/deleteSurgery";
+import { getSurgeries } from "@/src/actions/surgery/getSurgeries";
+import { deleteSurgery } from "@/src/actions/surgery/deleteSurgery";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Edit } from "lucide-react";

@@ -1,10 +1,10 @@
 'use server'
 
-import { getSurgeries } from "@/actions/surgery/getSurgeries"
+import { getSurgeries } from "@/src/actions/surgery/getSurgeries"
 import RecordForm from "../recordForm"
 import { Suspense } from "react"
 import Loading from "@/app/loading"
-import { getCurrentUser } from "@/actions/user/getUser"
+import { getCurrentUser } from "@/src/actions/user/getUser"
 import prisma from "@/src/lib/prisma"
 
 

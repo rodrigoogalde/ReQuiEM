@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getCurrentUser } from "@/actions/user/getUser";
+import { getCurrentUser } from "@/src/actions/user/getUser";
 import { ProfileType } from "@/src/generated/prisma";
 
 export default async function Layout({ children }: { children: React.ReactNode }) {

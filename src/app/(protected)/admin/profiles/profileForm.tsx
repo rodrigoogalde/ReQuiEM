@@ -20,8 +20,8 @@ import { toast } from 'sonner'
 import { Area } from '@/src/generated/prisma'
 import { Profile } from '@/src/generated/prisma'
 import { PROFILE_TYPE_LABELS_RESIDENT_TEACHER } from '@/src/types/profile'
-import { createProfile } from '@/actions/profile/create'
-import { updateProfile } from '@/actions/profile/update'
+import { createProfile } from '@/src/actions/profile/create'
+import { updateProfile } from '@/src/actions/profile/update'
 
 
 // Esquema Zod para validar email y lista de profesores

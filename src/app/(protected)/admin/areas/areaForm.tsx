@@ -17,8 +17,8 @@ import { Input } from "@/components/ui/input"
 import { toast } from "sonner"
 import { Area } from "@/src/generated/prisma"
 import { useRouter } from "next/navigation"
-import { createArea } from "@/actions/area/create"
-import { updateArea } from "@/actions/area/update"
+import { createArea } from "@/src/actions/area/create"
+import { updateArea } from "@/src/actions/area/update"
 
 export const areaFormSchema = z.object({
   name: z.string().min(1, {

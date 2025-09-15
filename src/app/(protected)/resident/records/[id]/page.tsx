@@ -1,10 +1,10 @@
 
-import { updateStatus } from "@/actions/record/updateStatus";
+import { updateStatus } from "@/src/actions/record/updateStatus";
 import PastRecord from "@/components/records/PastRecord";
 import { RecordStatus } from "@/src/generated/prisma";
 import { redirect } from "next/navigation";
-import { getCurrentUser } from "@/actions/user/getUser";
-import { getRecordByID } from "@/actions/record/getByID";
+import { getCurrentUser } from "@/src/actions/user/getUser";
+import { getRecordByID } from "@/src/actions/record/getByID";
 
 export default async function Page(props: {params: Promise<{id: string}>}) {
   const { id } = await props.params;

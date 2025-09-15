@@ -19,7 +19,7 @@ import {
 import { Slider } from "@/components/ui/slider"
 import { Textarea } from "@/components/ui/textarea"
 import type { RecordPopulated } from "@/src/types/record"
-import { completeRecord } from '@/actions/record/complete'
+import { completeRecord } from '@/src/actions/record/complete'
 
 const stepsRecordSchema = z.object({
   respondentJudgment: z.number(),

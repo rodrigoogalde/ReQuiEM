@@ -1,6 +1,6 @@
 "use server";
 
-import { getRecordsByCurrentUser } from "@/actions/record/getByUser";
+import { getRecordsByCurrentUser } from "@/src/actions/record/getByUser";
 
 export async function DownloadRecords(side: "resident" | "teacher") {
   const records = await getRecordsByCurrentUser(side);

@@ -14,7 +14,7 @@ import Link from "next/link";
 import { Edit } from "lucide-react";
 import { Head } from "@/components/head/Head";
 import { Delete } from "@/components/tables/Delete";
-import { deleteUser } from "@/actions/user/delete";
+import { deleteUser } from "@/src/actions/user/delete";
 
 export default async function Page() {
   const users = await prisma.user.findMany({ include: { profiles: true } });

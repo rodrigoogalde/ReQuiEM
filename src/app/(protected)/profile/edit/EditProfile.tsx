@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { formatRut, validateRut } from "@/src/utils/rut"
-import { updateMyUser } from "@/actions/user/update"
+import { updateMyUser } from "@/src/actions/user/update"
 import { User } from "@/src/generated/prisma"
 
 const userSchema = z.object({

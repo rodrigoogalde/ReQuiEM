@@ -1,6 +1,6 @@
 'use server'
 
-import { getRecordByID } from "@/actions/record/getByID"
+import { getRecordByID } from "@/src/actions/record/getByID"
 import { ReviewRecordForm } from "../../reviewForm";
 
 

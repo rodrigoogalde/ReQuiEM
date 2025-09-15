@@ -1,6 +1,6 @@
 
 import { Head } from "@/components/head/Head";
-import { getAllRecords } from "@/actions/record/getAll";
+import { getAllRecords } from "@/src/actions/record/getAll";
 import { DataTable } from "@/components/records/RecordsDataTable";
 import { columns } from "@/components/records/RecordsTableColumn";
 

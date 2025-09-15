@@ -6,7 +6,7 @@ import ErrorBoundary from "@/components/error/ErrorBoundary";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/ui/theme-provider"
 import { AppSidebar } from "@/components/sidebar/app-sidebar"
-import { getCurrentUser } from "@/actions/user/getUser";
+import { getCurrentUser } from "@/src/actions/user/getUser";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

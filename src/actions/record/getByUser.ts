@@ -1,7 +1,7 @@
 'use server'
 
 
-import { getCurrentUser } from '@/actions/user/getUser'
+import { getCurrentUser } from '@/src/actions/user/getUser'
 import prisma from '@/src/lib/prisma'
 import type { RecordPopulated } from '@/src/types/record'
 

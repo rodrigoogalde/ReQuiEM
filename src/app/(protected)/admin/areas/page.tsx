@@ -10,7 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Edit} from "lucide-react";
-import { deleteArea } from "@/actions/area/delete";
+import { deleteArea } from "@/src/actions/area/delete";
 import { Head } from "@/components/head/Head";
 import { Delete } from "@/components/tables/Delete";
 import prisma from "@/src/lib/prisma";

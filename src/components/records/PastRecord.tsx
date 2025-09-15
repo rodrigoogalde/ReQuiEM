@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { NotebookPen } from "lucide-react";
 import Link from "next/link";
 import { Delete } from "../tables/Delete";
-import { deleteRecord } from "@/actions/record/delete";
+import { deleteRecord } from "@/src/actions/record/delete";
 import type { RecordPopulated } from "@/src/types/record";
 import { RECORD_STATUS_LABELS } from "@/src/types/record";
 import { RecordStatus } from "@/src/generated/prisma";
