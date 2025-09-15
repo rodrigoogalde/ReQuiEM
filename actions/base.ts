@@ -2,7 +2,6 @@
 
 import prisma from '@/lib/prisma'
 
-// Type definitions for filtering
 export interface BaseFilter {
   [key: string]: any
 }
@@ -32,7 +31,6 @@ export interface FilterCondition {
   [field: string]: any | FilterOperators
 }
 
-// Error classes for better error handling
 export class CRUDError extends Error {
   constructor(
     message: string,
@@ -62,10 +60,6 @@ export class UniqueConstraintError extends CRUDError {
   }
 }
 
-/**
- * Generic Base CRUD class for Prisma models
- * Provides common CRUD operations with filtering capabilities
- */
 export class BaseCRUD<TModel, TCreateInput, TUpdateInput, TWhereInput = any> {
   protected modelName: string
   protected prismaDelegate: any
@@ -75,10 +69,6 @@ export class BaseCRUD<TModel, TCreateInput, TUpdateInput, TWhereInput = any> {
     this.prismaDelegate = prismaDelegate
   }
 
-  /**
-   * Build Prisma where conditions from a filter object
-   * Supports operators like lt, gt, contains, etc.
-   */
   protected buildWhereConditions(filters: TWhereInput | BaseFilter | any): any {
     const conditions: any = {}
 
@@ -146,9 +136,6 @@ export class BaseCRUD<TModel, TCreateInput, TUpdateInput, TWhereInput = any> {
     return conditions
   }
 
-  /**
-   * Get a single record by conditions
-   */
   async getOne(
     whereConditions: TWhereInput | BaseFilter,
     options: Omit<QueryOptions, 'skip' | 'take'> = {}
@@ -179,9 +166,6 @@ export class BaseCRUD<TModel, TCreateInput, TUpdateInput, TWhereInput = any> {
     }
   }
 
-  /**
-   * Get multiple records with pagination and filtering
-   */
   async getAll(
     whereConditions: TWhereInput | BaseFilter = {},
     options: QueryOptions = {}
@@ -217,9 +201,6 @@ export class BaseCRUD<TModel, TCreateInput, TUpdateInput, TWhereInput = any> {
     }
   }
 
-  /**
-   * Create a new record
-   */
   async create(data: TCreateInput, options: Omit<QueryOptions, 'skip' | 'take'> = {}): Promise<TModel> {
     try {
       console.log(`Creating ${this.modelName} record with data:`, data)
@@ -249,9 +230,6 @@ export class BaseCRUD<TModel, TCreateInput, TUpdateInput, TWhereInput = any> {
     }
   }
 
-  /**
-   * Update a record by ID
-   */
   async update(
     id: string,
     data: TUpdateInput,
@@ -260,7 +238,6 @@ export class BaseCRUD<TModel, TCreateInput, TUpdateInput, TWhereInput = any> {
     try {
       console.log(`Updating ${this.modelName} record with data:`, data)
 
-      // First check if record exists
       await this.getOne({ id } as TWhereInput)
 
       const record = await this.prismaDelegate.update({
@@ -293,14 +270,10 @@ export class BaseCRUD<TModel, TCreateInput, TUpdateInput, TWhereInput = any> {
     }
   }
 
-  /**
-   * Delete a record by ID (supports soft delete)
-   */
   async delete(id: string, isSoft: boolean = false): Promise<TModel> {
     try {
       console.log(`Deleting ${this.modelName} record (id=${id}, soft=${isSoft})`)
 
-      // First check if record exists
       await this.getOne({ id } as TWhereInput)
 
       if (isSoft) {
@@ -330,9 +303,6 @@ export class BaseCRUD<TModel, TCreateInput, TUpdateInput, TWhereInput = any> {
     }
   }
 
-  /**
-   * Count records matching the given conditions
-   */
   async count(whereConditions: TWhereInput | BaseFilter = {}): Promise<number> {
     try {
       const where = this.buildWhereConditions(whereConditions)
@@ -343,9 +313,6 @@ export class BaseCRUD<TModel, TCreateInput, TUpdateInput, TWhereInput = any> {
     }
   }
 
-  /**
-   * Check if a record exists
-   */
   async exists(whereConditions: TWhereInput | BaseFilter): Promise<boolean> {
     try {
       const count = await this.count(whereConditions)
